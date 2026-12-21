@@ -1670,6 +1670,18 @@
 .d2-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
 @media (max-width:1100px){.d2-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.d2-ent{grid-template-columns:minmax(0,1fr)}.d2-wrap{padding:52px 20px}}
+/* Watch Officer Challenge promo band (temporary offer) */
+.wc-band{margin:0;padding:28px max(20px,calc((100% - 1200px)/2));background:linear-gradient(90deg,rgba(201,168,76,.14),rgba(58,171,74,.10));border-top:1px solid rgba(201,168,76,.45);border-bottom:1px solid rgba(201,168,76,.45)}
+.wc-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.wc-copy{flex:1 1 420px;min-width:0}
+.wc-eyebrow{margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.wc-h{margin:0 0 6px;font-size:clamp(20px,2.4vw,28px);line-height:1.2;color:var(--white)}
+.wc-p{margin:0;color:var(--white);opacity:.9;line-height:1.55}
+.wc-small{margin:6px 0 0;font-size:13px;opacity:.75;color:var(--white)}
+.wc-band .btn-primary{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px}
+.wc-band[hidden]{display:none}
+@media (max-width:860px){.wc-band{padding:24px 20px}}
+
 @media (max-width:520px){.d2-pillars{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:1201px){.footer-top{grid-template-columns:2fr 1fr 1fr}}
 
@@ -1859,6 +1871,22 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
     </div>
   </div>
 </section>
+
+<!-- WATCH OFFICER CHALLENGE (temporary offer; hides itself after 31 Jan 2027) -->
+<section class="wc-band" id="challenge" aria-labelledby="wcH" hidden>
+  <div class="wc-in">
+    <div class="wc-copy">
+      <p class="wc-eyebrow" data-i18n="wc.eyebrow">Limited-time offer</p>
+      <h2 class="wc-h" id="wcH" data-i18n="wc.h">Watch Officer Challenge</h2>
+      <p class="wc-p" data-i18n="wc.p">Triage ten fictional signals on the Mediterranean watch. Reach Senior Watch Officer and win 14 days of Mare Pro, free.</p>
+      <p class="wc-small" data-i18n="wc.small">Open 21 December 2026 to 31 January 2027. Ages 18 and over. Offer terms apply.</p>
+    </div>
+    <a href="/WatchOfficerChallenge/" class="btn-primary" data-i18n="wc.cta">Play the Challenge</a>
+  </div>
+</section>
+<script>
+(function(){var b=document.getElementById('challenge');if(b&&Date.now()<=Date.parse('2027-01-31T23:59:59+01:00'))b.hidden=false;})();
+</script>
 
 <section id="protect" class="pr-sec" aria-labelledby="prH2">
   <span id="platform" class="anchor-alias"></span><span id="services" class="anchor-alias"></span>
@@ -2310,6 +2338,11 @@ const translations = {
     "n.152": "Your next risk assessment <br><span>starts with the evidence.</span>",
     "n.153": "Explore",
     "n.154": "Field notes from the basin, in plain language.",
+    "wc.eyebrow": "Limited-time offer",
+    "wc.h": "Watch Officer Challenge",
+    "wc.p": "Triage ten fictional signals on the Mediterranean watch. Reach Senior Watch Officer and win 14 days of Mare Pro, free.",
+    "wc.small": "Open 21 December 2026 to 31 January 2027. Ages 18 and over. Offer terms apply.",
+    "wc.cta": "Play the Challenge",
     "n.155": "Read the Briefings →",
     "n.156": "Subsea cable",
     "n.157": "Corridor risk",
@@ -2512,6 +2545,11 @@ const translations = {
     "n.152": "La tua prossima valutazione del rischio <br><span>parte dalle evidenze.</span>",
     "n.153": "Esplora",
     "n.154": "Appunti dal bacino, in linguaggio semplice.",
+    "wc.eyebrow": "Offerta a tempo limitato",
+    "wc.h": "Watch Officer Challenge",
+    "wc.p": "Valuta dieci segnali fittizi durante il turno di guardia nel Mediterraneo. Raggiungi il grado di Senior Watch Officer e vinci 14 giorni di Mare Pro, gratis.",
+    "wc.small": "Dal 21 dicembre 2026 al 31 gennaio 2027. Per maggiori di 18 anni. Si applicano i termini dell’offerta.",
+    "wc.cta": "Gioca alla sfida",
     "n.155": "Leggi i Briefing →",
     "n.156": "Cavo sottomarino",
     "n.157": "Rischio del corridoio",
@@ -2714,6 +2752,11 @@ const translations = {
     "n.152": "تقييم المخاطر القادم لديك <br><span>يبدأ بالأدلة.</span>",
     "n.153": "استكشف",
     "n.154": "ملاحظات ميدانية من الحوض، بلغة واضحة.",
+    "wc.eyebrow": "عرض لفترة محدودة",
+    "wc.h": "تحدي ضابط المراقبة",
+    "wc.p": "قيّم عشر إشارات افتراضية خلال مناوبة المراقبة في البحر المتوسط. بلوغ رتبة ضابط مراقبة أول يمنحك 14 يومًا مجانية من Mare Pro.",
+    "wc.small": "من 21 ديسمبر 2026 إلى 31 يناير 2027. لمن بلغ 18 عامًا فأكثر. تسري شروط العرض.",
+    "wc.cta": "العب التحدي",
     "n.155": "اقرأ الإحاطات ←",
     "n.156": "كابل بحري",
     "n.157": "مخاطر الممر",
@@ -2916,6 +2959,11 @@ const translations = {
     "n.152": "Η επόμενη αξιολόγηση κινδύνου <br><span>ξεκινά από τα στοιχεία.</span>",
     "n.153": "Εξερευνήστε",
     "n.154": "Σημειώσεις πεδίου από τη λεκάνη, σε απλή γλώσσα.",
+    "wc.eyebrow": "Προσφορά περιορισμένου χρόνου",
+    "wc.h": "Watch Officer Challenge",
+    "wc.p": "Αξιολογήστε δέκα φανταστικά σήματα στη βάρδια της Μεσογείου. Φτάστε στον βαθμό Senior Watch Officer και κερδίστε 14 ημέρες Mare Pro δωρεάν.",
+    "wc.small": "Από 21 Δεκεμβρίου 2026 έως 31 Ιανουαρίου 2027. Για άτομα άνω των 18 ετών. Ισχύουν οι όροι της προσφοράς.",
+    "wc.cta": "Παίξτε την πρόκληση",
     "n.155": "Διαβάστε τα Briefings →",
     "n.156": "Υποθαλάσσιο καλώδιο",
     "n.157": "Κίνδυνος διαδρόμου",
