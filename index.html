@@ -1722,6 +1722,7 @@
 /* ---- Individual plans ---- */
 .d2-plans-h{font:12px 'Share Tech Mono',ui-monospace,monospace;letter-spacing:4px;text-transform:uppercase;color:var(--green-mid);margin:56px 0 6px}
 .d2-plans-sub{color:var(--text-dim);margin:0 0 20px;font-size:16px}
+.d2-ent-note{margin:0 0 14px;color:var(--white);font-weight:700;font-size:15px}
 .d2-plans-note{margin:-8px 0 20px;color:var(--white)}
 .d2-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
 .d2-plan{background:var(--navy);border-top:3px solid var(--navy-4);padding:28px;display:grid;gap:14px;align-content:start}
@@ -2045,13 +2046,14 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
     <div class="d2-chips"><span data-i18n="n.122" data-i18n-html="true">Port Authorities</span><span data-i18n="n.123" data-i18n-html="true">PFSO Licence Holders</span><span data-i18n="n.124" data-i18n-html="true">Cable Operators</span><span data-i18n="n.125" data-i18n-html="true">Terminal &amp; Energy</span><span data-i18n="n.126" data-i18n-html="true">Ferry &amp; Ro-Ro</span><span data-i18n="n.127" data-i18n-html="true">Government</span></div>
     <div class="d2-card">
       <div class="d2-card-head"><b data-i18n="n.005" data-i18n-html="true">Enterprise</b><span data-i18n="n.128" data-i18n-html="true">Custom pricing</span></div>
+      <p class="d2-ent-note" data-i18n="ent.note">For business and public-sector customers only</p>
       <ul><li data-i18n="n.129" data-i18n-html="true">Everything in Pro</li><li data-i18n="n.130" data-i18n-html="true">My Assets: your portfolio</li><li data-i18n="n.131" data-i18n-html="true">Deep simulation</li><li data-i18n="n.132" data-i18n-html="true">SSO, team seats, SLA</li></ul>
       <div class="d2-ctas"><a href="https://tally.so/r/WOloya" class="btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="n.133" data-i18n-html="true">Book a Walkthrough</a><a href="mailto:james@sentinellaglobal.com" class="btn-secondary" data-i18n="n.134" data-i18n-html="true">Contact Us</a></div>
     </div>
   </div>
   <h3 class="d2-plans-h" id="pricing" data-i18n="n.135" data-i18n-html="true">Individual plans</h3>
   <p class="d2-plans-sub" data-i18n="n.136" data-i18n-html="true">Analysts &amp; professional users: individual operators, analysts, shipping, logistics &amp; cruise planners, researchers.</p>
-  <p class="d2-plans-sub d2-plans-note" data-i18n="pr.note" data-i18n-html="true"><strong>For business customers only.</strong> Prices are in euros and exclude VAT.</p>
+  <p class="d2-plans-sub d2-plans-note" data-i18n="pr.note" data-i18n-html="true"><strong>For business and public-sector customers only.</strong> Prices are in euros and exclude VAT.</p>
   <div class="d2-plans">
     <div class="d2-plan">
       <h3>Basic</h3><div class="d2-price">0 €</div>
@@ -2335,7 +2337,8 @@ const translations = {
     "n.134": "Contact Us",
     "n.135": "Individual plans",
     "n.136": "Analysts &amp; professional users: individual operators, analysts, shipping, logistics &amp; cruise planners, researchers.",
-    "pr.note": "<strong>For business customers only.</strong> Prices are in euros and exclude VAT.",
+    "pr.note": "<strong>For business and public-sector customers only.</strong> Prices are in euros and exclude VAT.",
+    "ent.note": "For business and public-sector customers only",
     "n.137": "The live Alert Center: real-time maritime threat monitoring for anyone watching the basin.",
     "n.138": "Live intelligence feed with operational disruption &amp; hybrid-threat alerts",
     "n.139": "Port Status Board: live Cumulative Asset Scoring (CAS) &amp; 72-hour trends",
@@ -2543,7 +2546,8 @@ const translations = {
     "n.134": "Contattaci",
     "n.135": "Piani individuali",
     "n.136": "Analisti e utenti professionali: operatori individuali, analisti, pianificatori di spedizioni, logistica e crociere, ricercatori.",
-    "pr.note": "<strong>Solo per clienti business.</strong> I prezzi sono in euro e IVA esclusa.",
+    "pr.note": "<strong>Solo per clienti business e del settore pubblico.</strong> I prezzi sono in euro e IVA esclusa.",
+    "ent.note": "Solo per clienti business e del settore pubblico",
     "n.137": "L'Alert Center live: monitoraggio in tempo reale delle minacce marittime per chiunque osservi il bacino.",
     "n.138": "Feed di intelligence live con alert su interruzioni operative e minacce ibride",
     "n.139": "Port Status Board: Cumulative Asset Scoring (CAS) live e trend a 72 ore",
@@ -2751,7 +2755,8 @@ const translations = {
     "n.134": "تواصل معنا",
     "n.135": "الخطط الفردية",
     "n.136": "المحللون والمستخدمون المحترفون: مشغّلون أفراد ومحللون ومخططو الشحن واللوجستيات والرحلات البحرية وباحثون.",
-    "pr.note": "<strong>للشركات والعملاء المهنيين فقط.</strong> الأسعار باليورو ولا تشمل ضريبة القيمة المضافة.",
+    "pr.note": "<strong>للشركات وجهات القطاع العام والعملاء المهنيين فقط.</strong> الأسعار باليورو ولا تشمل ضريبة القيمة المضافة.",
+    "ent.note": "للشركات وجهات القطاع العام والعملاء المهنيين فقط",
     "n.137": "مركز التنبيهات المباشر: مراقبة التهديدات البحرية لحظةً بلحظة لكل من يراقب الحوض.",
     "n.138": "موجز استخباراتي مباشر مع تنبيهات الاضطرابات التشغيلية والتهديدات الهجينة",
     "n.139": "لوحة حالة الموانئ: التقييم التراكمي للأصول (CAS) مباشرًا واتجاهات 72 ساعة",
@@ -2959,7 +2964,8 @@ const translations = {
     "n.134": "Επικοινωνήστε μαζί μας",
     "n.135": "Ατομικά πλάνα",
     "n.136": "Αναλυτές και επαγγελματίες χρήστες: μεμονωμένοι φορείς, αναλυτές, σχεδιαστές ναυτιλίας, logistics και κρουαζιέρας, ερευνητές.",
-    "pr.note": "<strong>Μόνο για επιχειρηματικούς πελάτες.</strong> Οι τιμές είναι σε ευρώ και δεν περιλαμβάνουν ΦΠΑ.",
+    "pr.note": "<strong>Μόνο για πελάτες από τον επιχειρηματικό και τον δημόσιο τομέα.</strong> Οι τιμές είναι σε ευρώ και δεν περιλαμβάνουν ΦΠΑ.",
+    "ent.note": "Μόνο για πελάτες από τον επιχειρηματικό και τον δημόσιο τομέα",
     "n.137": "Το ζωντανό Κέντρο Ειδοποιήσεων: παρακολούθηση θαλάσσιων απειλών σε πραγματικό χρόνο για όποιον παρακολουθεί τη λεκάνη.",
     "n.138": "Ζωντανή ροή πληροφοριών με ειδοποιήσεις για επιχειρησιακές διαταραχές και υβριδικές απειλές",
     "n.139": "Port Status Board: ζωντανή Αθροιστική Βαθμολόγηση Περιουσιακών Στοιχείων (CAS) και τάσεις 72 ωρών",
