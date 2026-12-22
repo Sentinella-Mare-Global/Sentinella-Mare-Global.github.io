@@ -636,11 +636,11 @@ const CONFIG={
     active:true,
     termsApproved:true,                                // set true only after counsel signs off; removes the draft banners
     // Offer window. The offer box and the qualifying message only show while the window is open (times are CET).
-    opensAt:'2026-12-21T00:00:00+01:00', closesAt:'2027-01-31T23:59:59+01:00',
-    start:'00:00 CET on 21 December 2026', end:'23:59 CET on 31 January 2027',
-    startIt:'21 dicembre 2026 alle 00:00 CET', endIt:'31 gennaio 2027 alle 23:59 CET',
-    claimBy:'23:59 CET on 26 February 2027', claimByIt:'26 febbraio 2027 alle 23:59 CET',
-    activateBy:'23:59 CET on 28 February 2027', activateByIt:'28 febbraio 2027 alle 23:59 CET',
+    opensAt:'2026-12-21T00:00:00+01:00', closesAt:'2027-02-28T23:59:59+01:00',
+    start:'00:00 CET on 21 December 2026', end:'23:59 CET on 28 February 2027',
+    startIt:'21 dicembre 2026 alle 00:00 CET', endIt:'28 febbraio 2027 alle 23:59 CET',
+    claimBy:'23:59 CET on 26 March 2027', claimByIt:'26 marzo 2027 alle 23:59 CET',
+    activateBy:'23:59 CEST on 31 March 2027', activateByIt:'31 marzo 2027 alle 23:59 CEST',
     entity:'Sentinella LLC, a Delaware limited liability company',
     entityIt:'Sentinella LLC, società a responsabilità limitata costituita nel Delaware',
     address:'8 The Green STE A, Dover, DE 19901, United States',
@@ -651,7 +651,7 @@ const CONFIG={
     hostingNote:'This page is served from sentinellaglobal.com and, as with any website, our hosting provider may log technical data such as your IP address.',
     hostingNoteIt:'Questa pagina è servita da sentinellaglobal.com e, come per qualsiasi sito web, il nostro fornitore di hosting può registrare dati tecnici come il tuo indirizzo IP.',
     maxClaims:0,                                       // 0 = no cap. If only a limited number of trials can be provisioned, set the number BEFORE launch
-    qualifyScore:1200,
+    qualifyScore:1100,
     benefit:'14 days of Mare Pro',
     benefitIt:'14 giorni di Mare Pro'                   // Italian wording of the benefit
   }
@@ -907,7 +907,7 @@ function rankFor(R,n,mode){
   if(mode==='demo')return [tr('Demo complete','Demo completata'),tr(`${best} of ${n} calls matched what an experienced watch officer would do.`,`${best} scelte su ${n} coincidono con quelle di un ufficiale di guardia esperto.`)];
   if(R.relieved)return [tr('Relieved of the watch','Guardia interrotta'),R.cas>=5?tr('The CAS reached 5.00, Severe. Missed signals compounded faster than the watch could respond.','Il CAS ha raggiunto 5,00, Grave. I segnali mancati si sono sommati più in fretta di quanto la guardia potesse reagire.'):tr('Too many false alarms. Operators stopped listening.','Troppi falsi allarmi. Gli operatori hanno smesso di ascoltare.')];
   if(best===n&&R.log.length===n)return [tr('Sentinel','Sentinella'),tr('A flawless watch. Every signal read correctly, including the convergence.','Una guardia impeccabile. Ogni segnale letto correttamente, convergenza compresa.')];
-  if(R.score>=1200)return [tr('Senior Watch Officer','Ufficiale di guardia senior'),tr('Calm, fast and right. You read the pattern before it crystallised.','Calma, rapidità e precisione. Hai letto lo schema prima che si delineasse.')];
+  if(R.score>=1100)return [tr('Senior Watch Officer','Ufficiale di guardia senior'),tr('Calm, fast and right. You read the pattern before it crystallised.','Calma, rapidità e precisione. Hai letto lo schema prima che si delineasse.')];
   if(R.score>=900)return [tr('Watch Officer','Ufficiale di guardia'),tr('A solid watch. A few calls could have come sooner, or later.','Una guardia solida. Qualche scelta poteva arrivare prima, o dopo.')];
   if(R.score>=500)return [tr('Watch Stander','Marinaio di guardia'),tr('You kept the console running. Pattern-reading takes practice; that is what the terminal is for.','Hai tenuto la console operativa. Leggere gli schemi richiede pratica; il terminale serve a questo.')];
   return [tr('Cadet','Allievo'),tr('A hard first watch. The terminal links these signals for you; try again with that in mind.','Una prima guardia difficile. Il terminale collega questi segnali per te; riprova tenendone conto.')];
@@ -1153,7 +1153,7 @@ function renderTerms(){
   $('#termsdraft').hidden=o.termsApproved;
   const cap=o.maxClaims?nf(o.maxClaims):'',hn=LANG==='it'?(o.hostingNoteIt||o.hostingNote):o.hostingNote,host=hn?' '+ph(hn):'';
   $('#termslist').innerHTML=(LANG==='it'?[
-   `<b>Chi promuove l’offerta.</b> L’offerta è promossa da ${esc(o.entityIt)} («Sentinella»), con sede in ${esc(o.addressIt)}, editore di Sentinella Mare. Non è sponsorizzata, approvata né gestita da LinkedIn. Sentinella può trasferire questa offerta, e qualsiasi accesso concesso in base a essa, a Sentinella Global BV.`,
+   `<b>Chi promuove l’offerta.</b> L’offerta è promossa da ${esc(o.entityIt)} («Sentinella»), con sede in ${esc(o.addressIt)}, editore di Sentinella Mare. Non è sponsorizzata, approvata né gestita da LinkedIn.`,
    `<b>Cosa ricevi.</b> Accesso a ${esc(benefit())}, senza costi. L’accesso è soggetto ai termini di servizio standard e alla politica di utilizzo accettabile di Mare, disponibili su <a href="${esc(o.mareTermsUrl)}" target="_blank" rel="noopener">mare.sentinellaglobal.com</a> nella scheda Sources. È personale, non è trasferibile e non è convertibile in denaro. Va attivato entro il ${esc(o.activateByIt)}. Non vengono richiesti dati di pagamento e l’accesso termina automaticamente alla fine del periodo, salvo che tu scelga di abbonarti.${cap?` L’offerta è limitata alle prime ${cap} richieste valide.`:''}`,
    `<b>Come qualificarsi.</b> Raggiungi il grado di Ufficiale di guardia senior (almeno ${nf(o.qualifyScore)} punti in totale, inclusi gli eventuali punti bonus di Scenario Sim, senza che la guardia venga interrotta) in modalità Sfida dal ${esc(o.startIt)} al ${esc(o.endIt)}. Il grado raggiunto è indicato sulla tua scheda risultato alla fine della guardia. È un’offerta aperta basata sull’abilità: chiunque si qualifichi può richiederla. Non ci sono estrazioni, né classifiche tra i partecipanti, e non è richiesto alcun acquisto.`,
    `<b>Chi può partecipare.</b> Persone fisiche maggiorenni. Una sola richiesta per persona. Sono esclusi i dipendenti di Sentinella. Non può partecipare chi si trova o risiede abitualmente in un paese o territorio soggetto a sanzioni o embarghi generalizzati dell’UE, dell’ONU o degli Stati Uniti, o ne ha la cittadinanza, né chi figura in un elenco di sanzioni dell’UE, dell’ONU o degli Stati Uniti. Sentinella può inoltre respingere le richieste di dipendenti o rappresentanti di aziende che offrono prodotti di intelligence sulle minacce marittime in concorrenza diretta con Sentinella Mare. Sentinella respingerà una richiesta solo per i motivi oggettivi indicati in questi termini.`,
@@ -1164,7 +1164,7 @@ function renderTerms(){
    `<b>Legge applicabile e responsabilità.</b> Questi termini sono regolati dalla legge belga. Eventuali controversie sono di competenza dei tribunali di Bruxelles; se sei un consumatore, puoi anche rivolgerti ai tribunali del paese in cui vivi. Nulla in questi termini limita i tuoi diritti di consumatore previsti dalla legge, comprese le tutele del paese in cui vivi. Nei limiti consentiti dalla legge, Sentinella non è responsabile per perdite indirette o consequenziali derivanti dal gioco o dall’offerta. Nulla in questi termini limita la responsabilità per dolo, colpa grave o frode, né per morte o lesioni personali causate da negligenza. Questi termini sono disponibili in inglese e in italiano; in caso di discrepanza, prevale la versione inglese.`,
    `<b>Domande.</b> Per qualsiasi domanda sull’offerta, scrivi a ${mailLink()}.`
   ]:[
-   `<b>Who runs the offer.</b> The offer is made by ${esc(o.entity)} (“Sentinella”), ${esc(o.address)}, publisher of Sentinella Mare. It is not sponsored, endorsed or administered by LinkedIn. Sentinella may transfer this offer, and any access granted under it, to Sentinella Global BV.`,
+   `<b>Who runs the offer.</b> The offer is made by ${esc(o.entity)} (“Sentinella”), ${esc(o.address)}, publisher of Sentinella Mare. It is not sponsored, endorsed or administered by LinkedIn.`,
    `<b>What you get.</b> ${esc(CONFIG.offer.benefit)} access, free of charge. Access is subject to Mare’s standard terms of service and acceptable use policy, available at <a href="${esc(o.mareTermsUrl)}" target="_blank" rel="noopener">mare.sentinellaglobal.com</a> under the Sources tab. It is personal to you, cannot be transferred and has no cash alternative. You must activate it by ${esc(o.activateBy)}. No payment details are requested, and access ends automatically at the end of the period unless you choose to subscribe.${cap?` This offer is limited to the first ${cap} valid claims.`:''}`,
    `<b>How to qualify.</b> Reach the rank of Senior Watch Officer (${nf(o.qualifyScore)} points or more in total, including any Scenario Sim bonus points, without being relieved of the watch) in Challenge mode between ${esc(o.start)} and ${esc(o.end)}. Your rank is shown on your result card at the end of the watch. This is an open offer based on skill: everyone who qualifies can claim it. There is no draw, no ranking of entrants and no purchase necessary.`,
    `<b>Who can take part.</b> Individuals aged 18 or over. One claim per person. Sentinella employees are not eligible. You are not eligible if you are located or ordinarily resident in, or a national of, a country or territory subject to comprehensive EU, UN or US sanctions or embargoes, or if you appear on an EU, UN or US sanctions list. Sentinella may also refuse claims from employees or representatives of businesses that offer maritime threat-intelligence products in direct competition with Sentinella Mare. Sentinella will only refuse a claim on the objective grounds set out in these terms.`,
