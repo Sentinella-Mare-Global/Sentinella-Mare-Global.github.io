@@ -249,7 +249,7 @@
   .hero-tag {
     display: inline-flex; align-items: center; gap: 10px;
     font-family: 'Share Tech Mono', monospace;
-    font-size: 13px; letter-spacing: 2px; color: var(--green-mid);
+    font-size: 11.5px; letter-spacing: 1.5px; color: var(--green-mid);
     text-transform: uppercase; margin-bottom: 28px;
     white-space: nowrap;
   }
@@ -1048,8 +1048,8 @@
 
     .hero { flex-direction: column; padding: 120px 20px 60px; text-align: center; }
     .hero-content { max-width: 100%; }
-    .hero-tag { justify-content: center; font-size: 13px; letter-spacing: 1px; }
-    .hero-tag::before { display: none; }
+    .hero-tag { display: flex; justify-content: flex-start; text-align: start; font-size: 11px; letter-spacing: 1px; }
+    .hero-tag::before { width: 24px; flex-shrink: 0; }
     h1 { font-size: clamp(28px, 6vw, 40px); }
     .hero-desc { font-size: 17px; max-width: 100%; }
     .hero-ctas { justify-content: center; }
@@ -1140,7 +1140,7 @@
     .hero { padding: 100px 16px 40px; }
     h1 { font-size: clamp(22px, 7vw, 30px); }
     .hero-desc { font-size: 17px; }
-    .hero-tag { font-size: 12px; letter-spacing: 0.5px; gap: 6px; white-space: normal; justify-content: center; text-align: center; }
+    .hero-tag { font-size: 10.5px; letter-spacing: 0.5px; gap: 8px; white-space: normal; display: flex; justify-content: flex-start; text-align: start; }
 
     section { padding: 32px 16px; }
 
@@ -1722,6 +1722,7 @@
 /* ---- Individual plans ---- */
 .d2-plans-h{font:12px 'Share Tech Mono',ui-monospace,monospace;letter-spacing:4px;text-transform:uppercase;color:var(--green-mid);margin:56px 0 6px}
 .d2-plans-sub{color:var(--text-dim);margin:0 0 20px;font-size:16px}
+.d2-plans-note{margin:-8px 0 20px;color:var(--white)}
 .d2-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
 .d2-plan{background:var(--navy);border-top:3px solid var(--navy-4);padding:28px;display:grid;gap:14px;align-content:start}
 .d2-plan.pro{border-top-color:var(--green-glow)}
@@ -1879,7 +1880,7 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
       <p class="wc-eyebrow" data-i18n="wc.eyebrow">Limited-time offer</p>
       <h2 class="wc-h" id="wcH" data-i18n="wc.h">Watch Officer Challenge</h2>
       <p class="wc-p" data-i18n="wc.p">Triage ten fictional signals on the Mediterranean watch. Reach Senior Watch Officer and win 14 days of Mare Pro, free.</p>
-      <p class="wc-small" data-i18n="wc.small">Open 21 December 2026 to 28 February 2027. Ages 18 and over. Offer terms apply.</p>
+      <p class="wc-small" data-i18n="wc.small">Open 21 December 2026 to 28 February 2027. For business customers only. Ages 18 and over. Offer terms apply.</p>
     </div>
     <a href="/WatchOfficerChallenge/" class="btn-primary" data-i18n="wc.cta">Play the Challenge</a>
   </div>
@@ -2047,6 +2048,7 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
   </div>
   <h3 class="d2-plans-h" id="pricing" data-i18n="n.135" data-i18n-html="true">Individual plans</h3>
   <p class="d2-plans-sub" data-i18n="n.136" data-i18n-html="true">Analysts &amp; professional users: individual operators, analysts, shipping, logistics &amp; cruise planners, researchers.</p>
+  <p class="d2-plans-sub d2-plans-note" data-i18n="pr.note" data-i18n-html="true"><strong>For business customers only.</strong> Prices are in euros and exclude VAT.</p>
   <div class="d2-plans">
     <div class="d2-plan">
       <h3>Basic</h3><div class="d2-price">0 €</div>
@@ -2155,6 +2157,7 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
     <p>© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · HQ: Brussels, Belgium</p>
     <div class="footer-legal-links">
       <a href="/privacypolicy/" class="footer-legal-link">Privacy Policy</a>
+      <a href="/cookiepolicy/" class="footer-legal-link">Cookie Policy</a>
       <a href="/legalterms/" class="footer-legal-link">Terms</a>
       <a href="/dpa/" class="footer-legal-link">DPA</a>
       <a href="/legalnotice/" class="footer-legal-link">Legal Notice</a>
@@ -2341,7 +2344,8 @@ const translations = {
     "wc.eyebrow": "Limited-time offer",
     "wc.h": "Watch Officer Challenge",
     "wc.p": "Triage ten fictional signals on the Mediterranean watch. Reach Senior Watch Officer and win 14 days of Mare Pro, free.",
-    "wc.small": "Open 21 December 2026 to 28 February 2027. Ages 18 and over. Offer terms apply.",
+    "wc.small": "Open 21 December 2026 to 28 February 2027. For business customers only. Ages 18 and over. Offer terms apply.",
+    "pr.note": "<strong>For business customers only.</strong> Prices are in euros and exclude VAT.",
     "wc.cta": "Play the Challenge",
     "n.155": "Read the Briefings →",
     "n.156": "Subsea cable",
@@ -2548,7 +2552,8 @@ const translations = {
     "wc.eyebrow": "Offerta a tempo limitato",
     "wc.h": "Watch Officer Challenge",
     "wc.p": "Valuta dieci segnali fittizi durante il turno di guardia nel Mediterraneo. Raggiungi il grado di Senior Watch Officer e vinci 14 giorni di Mare Pro, gratis.",
-    "wc.small": "Dal 21 dicembre 2026 al 28 febbraio 2027. Per maggiori di 18 anni. Si applicano i termini dell’offerta.",
+    "wc.small": "Dal 21 dicembre 2026 al 28 febbraio 2027. Solo per clienti business. Per maggiori di 18 anni. Si applicano i termini dell’offerta.",
+    "pr.note": "<strong>Solo per clienti business.</strong> I prezzi sono in euro e IVA esclusa.",
     "wc.cta": "Gioca alla sfida",
     "n.155": "Leggi i Briefing →",
     "n.156": "Cavo sottomarino",
@@ -2755,7 +2760,8 @@ const translations = {
     "wc.eyebrow": "عرض لفترة محدودة",
     "wc.h": "تحدي ضابط المراقبة",
     "wc.p": "قيّم عشر إشارات افتراضية خلال مناوبة المراقبة في البحر المتوسط. بلوغ رتبة ضابط مراقبة أول يمنحك 14 يومًا مجانية من Mare Pro.",
-    "wc.small": "من 21 ديسمبر 2026 إلى 28 فبراير 2027. لمن بلغ 18 عامًا فأكثر. تسري شروط العرض.",
+    "wc.small": "من 21 ديسمبر 2026 إلى 28 فبراير 2027. للشركات والعملاء المهنيين فقط. لمن بلغ 18 عامًا فأكثر. تسري شروط العرض.",
+    "pr.note": "<strong>للشركات والعملاء المهنيين فقط.</strong> الأسعار باليورو ولا تشمل ضريبة القيمة المضافة.",
     "wc.cta": "العب التحدي",
     "n.155": "اقرأ الإحاطات ←",
     "n.156": "كابل بحري",
@@ -2962,7 +2968,8 @@ const translations = {
     "wc.eyebrow": "Προσφορά περιορισμένου χρόνου",
     "wc.h": "Watch Officer Challenge",
     "wc.p": "Αξιολογήστε δέκα φανταστικά σήματα στη βάρδια της Μεσογείου. Φτάστε στον βαθμό Senior Watch Officer και κερδίστε 14 ημέρες Mare Pro δωρεάν.",
-    "wc.small": "Από 21 Δεκεμβρίου 2026 έως 28 Φεβρουαρίου 2027. Για άτομα άνω των 18 ετών. Ισχύουν οι όροι της προσφοράς.",
+    "wc.small": "Από 21 Δεκεμβρίου 2026 έως 28 Φεβρουαρίου 2027. Μόνο για επιχειρηματικούς πελάτες. Για άτομα άνω των 18 ετών. Ισχύουν οι όροι της προσφοράς.",
+    "pr.note": "<strong>Μόνο για επιχειρηματικούς πελάτες.</strong> Οι τιμές είναι σε ευρώ και δεν περιλαμβάνουν ΦΠΑ.",
     "wc.cta": "Παίξτε την πρόκληση",
     "n.155": "Διαβάστε τα Briefings →",
     "n.156": "Υποθαλάσσιο καλώδιο",
@@ -3224,7 +3231,7 @@ label.sm-pref-name { cursor: pointer; }
   <div class="sm-cookie-inner">
     <div>
       <span class="sm-cookie-label" id="sm-cookie-heading">Cookie Settings</span>
-      <p class="sm-cookie-text">Sentinella Mare (data controller) uses Google Analytics to understand how visitors use this site. Google Analytics loads only if you accept &mdash; if you decline, nothing is sent to Google and no analytics cookies are set. No advertising or third-party tracking cookies are used. <a href="/privacypolicy/">Privacy Policy</a>.</p>
+      <p class="sm-cookie-text">Sentinella uses Google Analytics to understand how visitors use this site. Google Analytics loads only if you accept &mdash; if you decline, nothing is sent to Google and no analytics cookies are set. No advertising or third-party tracking cookies are used. <a href="/cookiepolicy/">Cookie Policy</a>.</p>
     </div>
     <div class="sm-cookie-actions">
       <button id="sm-cookie-reject" class="sm-cookie-btn sm-cookie-reject">Reject All</button>
