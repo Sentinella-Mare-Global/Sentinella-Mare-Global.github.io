@@ -319,6 +319,8 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
   .footer-legal-link{min-width:44px;justify-content:center}
 }
 </style>
+<link rel="stylesheet" href="/site-region.css">
+<script src="/site-region.js"></script>
 </head>
 <body>
 
@@ -357,6 +359,7 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
         </a>
       </div>
     </div>
+    <div class="region-switch" role="group" aria-label="Region: which legal documents to show"><span class="region-switch-label">Region</span><button type="button" data-region="eu" aria-pressed="true" title="European Union: EU legal documents" lang="en">EU</button><button type="button" data-region="us" aria-pressed="false" title="United States: US legal documents" lang="en">US</button></div>
     <a href="https://mare.sentinellaglobal.com/" class="btn-nav" target="_blank" rel="noopener noreferrer" onclick="document.getElementById('navToggle').classList.remove('open'); document.getElementById('navLinks').classList.remove('open')">Launch Platform</a>
   </div>
 </nav>
@@ -368,7 +371,7 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
 <h1>Terms &amp; Conditions</h1>
 <p class="updated">Last updated: 21 December 2026 · Effective date: 13 July 2026</p>
 
-<p>These Terms &amp; Conditions ("Terms") govern your access to and use of the website <a href="https://sentinellaglobal.com">sentinellaglobal.com</a> (the "Site") and the Sentinella Mare intelligence platform, dashboards, scores, reports, and related services (together, the "Services"), operated by Sentinella LLC, 8 The Green STE A, Dover, DE 19901, United States, with European headquarters in Brussels, Belgium ("Sentinella," "we," "us," or "our").</p>
+<p>These Terms &amp; Conditions ("Terms") govern your access to and use of the website <a href="https://sentinellaglobal.com">sentinellaglobal.com</a> (the "Site") and the Sentinella Mare intelligence platform, dashboards, scores, reports, and related services (together, the "Services"), operated by Sentinella LLC, 8 The Green STE A, Dover, DE 19901, United States, with a Belgian office in Brussels ("Sentinella," "we," "us," or "our").</p>
 
 <p>By accessing the Site or using the Services, you agree to these Terms. If you are using the Services on behalf of a company or other organisation, you represent that you have authority to bind that organisation, and "you" refers to that organisation. If you do not agree to these Terms, do not use the Services.</p>
 
@@ -452,13 +455,8 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
 <p class="caps">To the maximum extent permitted by applicable law, all claims must be brought in the parties' individual capacity, and not as a plaintiff or class member in any purported class, collective, consolidated, or representative proceeding. The arbitrator may not consolidate more than one party's claims.</p>
 <p>If the class action waiver is found unenforceable as to a particular claim, that claim (and only that claim) shall proceed in court rather than arbitration.</p>
 
-<h3>11.4 Consumers</h3>
-<p>The Services are designed for professional use, but individuals may also subscribe to the self-serve plans. If you are a consumer, meaning an individual using the Services wholly or mainly outside your trade, business, craft or profession, then despite anything else in these Terms:</p>
-<ul>
-  <li>Sections 11.2 (Arbitration) and 11.3 (Class action waiver) do not apply to you. You may bring proceedings in the courts of the country where you live, and we may bring proceedings against you only there.</li>
-  <li>Nothing in these Terms limits your statutory rights as a consumer, including the mandatory protections of the country where you live, and the limitations and exclusions of liability in these Terms apply only to the extent the law of that country allows.</li>
-  <li><strong>Right of withdrawal.</strong> If you are a consumer in the European Union or the United Kingdom, you may withdraw from a paid subscription within 14 days of subscribing, without giving a reason, by emailing <a href="mailto:james@sentinellaglobal.com">james@sentinellaglobal.com</a>. If you ask us at checkout to start the Services during the withdrawal period and then withdraw, you must pay a proportionate amount for the Services already provided up to the time you tell us you are withdrawing. If the Services have been fully provided before the period ends and you agreed to this at checkout, you lose the right of withdrawal.</li>
-</ul>
+<h3>11.4 Business customers only</h3>
+<p>The Services are offered only to businesses and to professionals acting in a professional capacity, not to consumers. By creating an account or subscribing, you confirm that you are doing so on behalf of a business or in the course of your trade, business, craft or profession.</p>
 <h2>12. Governing Law</h2>
 <p>These Terms and any dispute or claim arising out of or in connection with them are governed by the laws of the State of Delaware, United States, without regard to its conflict of laws rules, and excluding the United Nations Convention on Contracts for the International Sale of Goods.</p>
 <p>If you are an entity established in the European Union and your Order so specifies, the Order may instead provide for Belgian law and the courts of Brussels; in that case the Order prevails over this Section and Section 11.2.</p>
@@ -485,7 +483,7 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
 <p>
   Sentinella LLC<br>
   8 The Green STE A, Dover, DE 19901, United States<br>
-  European headquarters: Brussels, Belgium<br>
+  Belgian office: Brussels, Belgium<br>
   <a href="mailto:james@sentinellaglobal.com">james@sentinellaglobal.com</a>
 </p>
 </div>
@@ -496,8 +494,8 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
     <div class="footer-brand">
       <img src="/Sentinella Mare Logo_White_360.png" width="360" height="337" alt="Sentinella Mare">
       <div class="footer-brand-text">
-        <p>Mediterranean maritime intelligence. AI-driven risk intelligence for shipping operators, logistics firms, and institutional investors navigating the world's most strategically complex sea.</p>
-        <span class="hq">// HQ: Brussels, Belgium</span>
+        <p>Sentinella is a Belgian maritime intelligence business providing hybrid-threat exposure intelligence for European ports and subsea cables, mapped to NIS2 and the CER Directive.</p>
+        <span class="hq">// Delaware company with a Belgian office</span>
       </div>
     </div>
     <div class="footer-col">
@@ -519,15 +517,25 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 Sentinella LLC &nbsp;·&nbsp; 8 The Green STE A, Dover, DE 19901, USA &nbsp;·&nbsp; HQ: Brussels, Belgium</p>
+    <!--ENTITY:FOOTER--><p class="footer-entity">Sentinella is the trade name of James Davies, a self-employed sole proprietor registered in the Belgian Crossroads Bank for Enterprises under no. 1046.220.818, Rue Charles Martel 26, Apt. 5, 1000 Brussels. Sentinella LLC is a separate company incorporated in Delaware, USA, and owned by the same founder.</p><!--/ENTITY:FOOTER-->
+    <p>© 2026 Sentinella LLC &nbsp;·&nbsp; 8 The Green STE A, Dover, DE 19901, USA &nbsp;·&nbsp; Delaware company with a Belgian office</p>
+    <!--LEGAL:LINKS-->
     <div class="footer-legal-links">
-      <a href="/privacypolicy/" class="footer-legal-link">Privacy Policy</a>
-      <a href="/legalterms/" class="footer-legal-link">Terms</a>
-      <a href="/dpa/" class="footer-legal-link">DPA</a>
-      <a href="/legalnotice/" class="footer-legal-link">Legal Notice</a>
-      <a href="/accessibility/" class="footer-legal-link">Accessibility</a>
+      <a href="/eu/legalnotice/" class="footer-legal-link rg-eu">Legal Notice</a>
+      <a href="/eu/privacypolicy/" class="footer-legal-link rg-eu">Privacy Policy</a>
+      <a href="/eu/cookiepolicy/" class="footer-legal-link rg-eu">Cookie Policy</a>
+      <a href="/eu/legalterms/" class="footer-legal-link rg-eu">Terms</a>
+      <a href="/dpa/" class="footer-legal-link rg-eu">DPA</a>
+      <a href="/accessibility/" class="footer-legal-link rg-eu">Accessibility</a>
+      <a href="/legalnotice/" class="footer-legal-link rg-us">Legal Notice</a>
+      <a href="/privacypolicy/" class="footer-legal-link rg-us">Privacy Policy</a>
+      <a href="/cookiepolicy/" class="footer-legal-link rg-us">Cookie Policy</a>
+      <a href="/legalterms/" class="footer-legal-link rg-us">Terms</a>
+      <a href="/dpa/" class="footer-legal-link rg-us">DPA</a>
+      <a href="/accessibility/" class="footer-legal-link rg-us">Accessibility</a>
       <button onclick="if(typeof smOpenCookieSettings==='function')smOpenCookieSettings();" class="footer-legal-link">Cookie Settings</button>
     </div>
+    <!--/LEGAL:LINKS-->
   </div>
 </footer>
 <!-- ── COOKIE CONSENT BANNER ── -->
@@ -609,7 +617,7 @@ label.sm-pref-name { cursor: pointer; }
   <div class="sm-cookie-inner">
     <div>
       <span class="sm-cookie-label" id="sm-cookie-heading">Cookie Settings</span>
-      <p class="sm-cookie-text">Sentinella Mare (data controller) uses Google Analytics to understand how visitors use this site. Google Analytics loads only if you accept &mdash; if you decline, nothing is sent to Google and no analytics cookies are set. No advertising or third-party tracking cookies are used. <a href="/privacypolicy/">Privacy Policy</a>.</p>
+      <p class="sm-cookie-text">Sentinella uses Google Analytics to understand how visitors use this site. Google Analytics loads only if you accept &mdash; if you decline, nothing is sent to Google and no analytics cookies are set. No advertising or third-party tracking cookies are used. <!--COOKIELINK--><a class="rg-eu" href="/eu/cookiepolicy/">Cookie Policy</a><a class="rg-us" href="/cookiepolicy/">Cookie Policy</a><!--/COOKIELINK-->.</p>
     </div>
     <div class="sm-cookie-actions">
       <button id="sm-cookie-reject" class="sm-cookie-btn sm-cookie-reject">Reject All</button>
@@ -621,7 +629,7 @@ label.sm-pref-name { cursor: pointer; }
     <div class="sm-pref-row">
       <div>
         <span class="sm-pref-name">Strictly necessary</span>
-        <p class="sm-pref-desc">Required for the site to work and to remember your cookie choice. These are always active and cannot be switched off.</p>
+        <p class="sm-pref-desc">Required for the site to work and to remember your cookie choice, language and region. These are always active and cannot be switched off.</p>
       </div>
       <div class="sm-pref-control"><span class="sm-pref-always">Always on</span></div>
     </div>

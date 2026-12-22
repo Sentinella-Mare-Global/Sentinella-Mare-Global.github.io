@@ -1,0 +1,32 @@
+{
+  "_help": "Single source of truth for the legal entities shown on the site. Edit the values below, then run: python3 _legal/build.py. Values in [square brackets] are placeholders and show highlighted on the page. To move EU services to a BV, change the 'eu' block only (party, legal_form, owner_line, address, registration, enterprise_no, vat).",
+  "updated": "22 December 2026",
+  "us": {
+    "key": "us",
+    "prefix": "",
+    "label": "United States",
+    "party": "Sentinella LLC",
+    "legal_form": "A limited liability company formed under the laws of the State of Delaware, United States",
+    "address_html": "8 The Green STE A<br>Dover, DE 19901, United States",
+    "address_line": "8 The Green STE A, Dover, DE 19901, United States",
+    "email": "james@sentinellaglobal.com",
+    "footer_line": "Sentinella LLC, Delaware, USA"
+  },
+  "eu": {
+    "key": "eu",
+    "prefix": "/eu",
+    "label": "European Union",
+    "party": "James Davies, trading as Sentinella",
+    "trade_name": "Sentinella",
+    "owner": "James Davies",
+    "legal_form": "Self-employed sole proprietor registered in the Belgian Crossroads Bank for Enterprises",
+    "owner_line": "the trade name of James Davies",
+    "address_html": "Rue Charles Martel 26, Apt. 5<br>1000 Brussels, Belgium",
+    "address_line": "Rue Charles Martel 26, Apt. 5, 1000 Brussels, Belgium",
+    "email": "james@sentinellaglobal.com",
+    "phone": "+32 474 70 56 64",
+    "enterprise_no": "1046.220.818",
+    "vat": "",
+    "footer_line": "Sentinella is the trade name of James Davies, a self-employed sole proprietor registered in the Belgian Crossroads Bank for Enterprises under no. {enterprise_no}, Rue Charles Martel 26, Apt. 5, 1000 Brussels. Sentinella LLC is a separate company incorporated in Delaware, USA, and owned by the same founder."
+  }
+}

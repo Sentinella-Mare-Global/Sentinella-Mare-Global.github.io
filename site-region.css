@@ -1,0 +1,11 @@
+/* EU / US region switcher and region-specific legal links */
+html:not([data-region="us"]) .rg-us{display:none!important}
+html[data-region="us"] .rg-eu{display:none!important}
+.region-switch{display:inline-flex;align-items:center;gap:0;border:1px solid rgba(58,171,74,.55);border-radius:2px;overflow:hidden;flex:0 0 auto}
+.region-switch button{font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:1.5px;line-height:1;padding:7px 10px;min-height:30px;background:transparent;color:#c8d6e5;border:0;cursor:pointer;text-transform:uppercase}
+.region-switch button[aria-pressed="true"]{background:#3aab4a;color:#060f18;font-weight:700}
+.region-switch button:focus-visible{outline:2px solid #c9a84c;outline-offset:-2px}
+.region-switch-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (pointer:coarse),(max-width:1024px){.region-switch button{min-height:44px;padding:0 16px}}
+footer .footer-bottom p.footer-entity{font-size:10.5px!important;line-height:1.7;font-weight:700;color:#c8d6e5;letter-spacing:.3px;margin-bottom:6px}
+.legal-ph{background:rgba(201,168,76,.22);color:#f3dfa0;padding:0 4px;border-radius:2px}

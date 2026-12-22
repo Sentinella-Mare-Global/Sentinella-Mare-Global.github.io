@@ -319,6 +319,8 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
   .footer-legal-link{min-width:44px;justify-content:center}
 }
 </style>
+<link rel="stylesheet" href="/site-region.css">
+<script src="/site-region.js"></script>
 </head>
 <body>
 
@@ -357,6 +359,7 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
         </a>
       </div>
     </div>
+    <div class="region-switch" role="group" aria-label="Region: which legal documents to show"><span class="region-switch-label">Region</span><button type="button" data-region="eu" aria-pressed="true" title="European Union: EU legal documents" lang="en">EU</button><button type="button" data-region="us" aria-pressed="false" title="United States: US legal documents" lang="en">US</button></div>
     <a href="https://mare.sentinellaglobal.com/" class="btn-nav" target="_blank" rel="noopener noreferrer" onclick="document.getElementById('navToggle').classList.remove('open'); document.getElementById('navLinks').classList.remove('open')">Launch Platform</a>
   </div>
 </nav>
@@ -428,8 +431,8 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
     <div class="footer-brand">
       <img src="/Sentinella Mare Logo_White_360.png" width="360" height="337" alt="Sentinella Mare">
       <div class="footer-brand-text">
-        <p>Mediterranean maritime intelligence. AI-driven risk intelligence for shipping operators, logistics firms, and institutional investors navigating the world's most strategically complex sea.</p>
-        <span class="hq">// HQ: Brussels, Belgium</span>
+        <p>Sentinella is a Belgian maritime intelligence business providing hybrid-threat exposure intelligence for European ports and subsea cables, mapped to NIS2 and the CER Directive.</p>
+        <span class="hq">// Delaware company with a Belgian office</span>
       </div>
     </div>
     <div class="footer-col">
@@ -451,15 +454,25 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 Sentinella LLC &nbsp;·&nbsp; 8 The Green STE A, Dover, DE 19901, USA &nbsp;·&nbsp; HQ: Brussels, Belgium</p>
+    <!--ENTITY:FOOTER--><p class="footer-entity">Sentinella is the trade name of James Davies, a self-employed sole proprietor registered in the Belgian Crossroads Bank for Enterprises under no. 1046.220.818, Rue Charles Martel 26, Apt. 5, 1000 Brussels. Sentinella LLC is a separate company incorporated in Delaware, USA, and owned by the same founder.</p><!--/ENTITY:FOOTER-->
+    <p>© 2026 Sentinella LLC &nbsp;·&nbsp; 8 The Green STE A, Dover, DE 19901, USA &nbsp;·&nbsp; Delaware company with a Belgian office</p>
+    <!--LEGAL:LINKS-->
     <div class="footer-legal-links">
-      <a href="/privacypolicy/" class="footer-legal-link">Privacy Policy</a>
-      <a href="/legalterms/" class="footer-legal-link">Terms</a>
-      <a href="/dpa/" class="footer-legal-link">DPA</a>
-      <a href="/legalnotice/" class="footer-legal-link">Legal Notice</a>
-      <a href="/accessibility/" class="footer-legal-link">Accessibility</a>
+      <a href="/eu/legalnotice/" class="footer-legal-link rg-eu">Legal Notice</a>
+      <a href="/eu/privacypolicy/" class="footer-legal-link rg-eu">Privacy Policy</a>
+      <a href="/eu/cookiepolicy/" class="footer-legal-link rg-eu">Cookie Policy</a>
+      <a href="/eu/legalterms/" class="footer-legal-link rg-eu">Terms</a>
+      <a href="/dpa/" class="footer-legal-link rg-eu">DPA</a>
+      <a href="/accessibility/" class="footer-legal-link rg-eu">Accessibility</a>
+      <a href="/legalnotice/" class="footer-legal-link rg-us">Legal Notice</a>
+      <a href="/privacypolicy/" class="footer-legal-link rg-us">Privacy Policy</a>
+      <a href="/cookiepolicy/" class="footer-legal-link rg-us">Cookie Policy</a>
+      <a href="/legalterms/" class="footer-legal-link rg-us">Terms</a>
+      <a href="/dpa/" class="footer-legal-link rg-us">DPA</a>
+      <a href="/accessibility/" class="footer-legal-link rg-us">Accessibility</a>
       <button onclick="if(typeof smOpenCookieSettings==='function')smOpenCookieSettings();" class="footer-legal-link">Cookie Settings</button>
     </div>
+    <!--/LEGAL:LINKS-->
   </div>
 </footer>
 <!-- ── COOKIE CONSENT BANNER ── -->
@@ -541,7 +554,7 @@ label.sm-pref-name { cursor: pointer; }
   <div class="sm-cookie-inner">
     <div>
       <span class="sm-cookie-label" id="sm-cookie-heading">Cookie Settings</span>
-      <p class="sm-cookie-text">Sentinella Mare (data controller) uses Google Analytics to understand how visitors use this site. Google Analytics loads only if you accept &mdash; if you decline, nothing is sent to Google and no analytics cookies are set. No advertising or third-party tracking cookies are used. <a href="/privacypolicy/">Privacy Policy</a>.</p>
+      <p class="sm-cookie-text">Sentinella uses Google Analytics to understand how visitors use this site. Google Analytics loads only if you accept &mdash; if you decline, nothing is sent to Google and no analytics cookies are set. No advertising or third-party tracking cookies are used. <!--COOKIELINK--><a class="rg-eu" href="/eu/cookiepolicy/">Cookie Policy</a><a class="rg-us" href="/cookiepolicy/">Cookie Policy</a><!--/COOKIELINK-->.</p>
     </div>
     <div class="sm-cookie-actions">
       <button id="sm-cookie-reject" class="sm-cookie-btn sm-cookie-reject">Reject All</button>
@@ -553,7 +566,7 @@ label.sm-pref-name { cursor: pointer; }
     <div class="sm-pref-row">
       <div>
         <span class="sm-pref-name">Strictly necessary</span>
-        <p class="sm-pref-desc">Required for the site to work and to remember your cookie choice. These are always active and cannot be switched off.</p>
+        <p class="sm-pref-desc">Required for the site to work and to remember your cookie choice, language and region. These are always active and cannot be switched off.</p>
       </div>
       <div class="sm-pref-control"><span class="sm-pref-always">Always on</span></div>
     </div>

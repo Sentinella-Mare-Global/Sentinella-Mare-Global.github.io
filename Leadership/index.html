@@ -592,6 +592,8 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
   }
 }
 </script>
+<link rel="stylesheet" href="/site-region.css">
+<script src="/site-region.js"></script>
 </head>
 <body>
 
@@ -646,6 +648,7 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
         <button class="lang-btn" onclick="setLang('el'); document.getElementById('langDropdown').classList.remove('open')" id="btn-el">EL</button>
       </div>
     </div>
+    <div class="region-switch" role="group" aria-label="Region: which legal documents to show"><span class="region-switch-label">Region</span><button type="button" data-region="eu" aria-pressed="true" title="European Union: EU legal documents" lang="en">EU</button><button type="button" data-region="us" aria-pressed="false" title="United States: US legal documents" lang="en">US</button></div>
     <a href="https://mare.sentinellaglobal.com/" class="btn-nav" target="_blank" rel="noopener noreferrer" onclick="document.getElementById('navToggle').classList.remove('open'); document.getElementById('navLinks').classList.remove('open')" data-i18n="nav.cta">Launch Platform</a>
   </div>
 </nav>
@@ -718,8 +721,8 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
     <div class="footer-brand">
       <img src="../Sentinella Mare Logo_White_360.png" width="360" height="337" alt="Sentinella Mare">
       <div class="footer-brand-text">
-        <p data-i18n="footer.brand">Mediterranean maritime intelligence. AI-driven risk intelligence for shipping operators, logistics firms, and institutional investors navigating the world's most strategically complex sea.</p>
-        <span class="hq" data-i18n="footer.hq">// HQ: Brussels, Belgium</span>
+        <p data-i18n="footer.brand">Sentinella is a Belgian maritime intelligence business providing hybrid-threat exposure intelligence for European ports and subsea cables, mapped to NIS2 and the CER Directive.</p>
+        <span class="hq" data-i18n="footer.hq">// Delaware company with a Belgian office</span>
       </div>
     </div>
     <div class="footer-col">
@@ -741,16 +744,26 @@ a,button,summary,label,select,[role="button"],[role="tab"]{touch-action:manipula
     </div>
   </div>
   <div class="footer-bottom">
-    <p data-i18n="footer.copy">© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · HQ: Brussels, Belgium</p>
+    <!--ENTITY:FOOTER--><p class="footer-entity">Sentinella is the trade name of James Davies, a self-employed sole proprietor registered in the Belgian Crossroads Bank for Enterprises under no. 1046.220.818, Rue Charles Martel 26, Apt. 5, 1000 Brussels. Sentinella LLC is a separate company incorporated in Delaware, USA, and owned by the same founder.</p><!--/ENTITY:FOOTER-->
+    <p data-i18n="footer.copy">© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · Delaware company with a Belgian office</p>
     <p data-i18n="footer.platform">MARITIME HYBRID THREAT INTELLIGENCE PLATFORM</p>
+    <!--LEGAL:LINKS-->
     <div class="footer-legal-links">
-      <a href="/privacypolicy/" class="footer-legal-link">Privacy Policy</a>
-      <a href="/legalterms/" class="footer-legal-link">Terms</a>
-      <a href="/dpa/" class="footer-legal-link">DPA</a>
-      <a href="/legalnotice/" class="footer-legal-link">Legal Notice</a>
-      <a href="/accessibility/" class="footer-legal-link">Accessibility</a>
+      <a href="/eu/legalnotice/" class="footer-legal-link rg-eu">Legal Notice</a>
+      <a href="/eu/privacypolicy/" class="footer-legal-link rg-eu">Privacy Policy</a>
+      <a href="/eu/cookiepolicy/" class="footer-legal-link rg-eu">Cookie Policy</a>
+      <a href="/eu/legalterms/" class="footer-legal-link rg-eu">Terms</a>
+      <a href="/dpa/" class="footer-legal-link rg-eu">DPA</a>
+      <a href="/accessibility/" class="footer-legal-link rg-eu">Accessibility</a>
+      <a href="/legalnotice/" class="footer-legal-link rg-us">Legal Notice</a>
+      <a href="/privacypolicy/" class="footer-legal-link rg-us">Privacy Policy</a>
+      <a href="/cookiepolicy/" class="footer-legal-link rg-us">Cookie Policy</a>
+      <a href="/legalterms/" class="footer-legal-link rg-us">Terms</a>
+      <a href="/dpa/" class="footer-legal-link rg-us">DPA</a>
+      <a href="/accessibility/" class="footer-legal-link rg-us">Accessibility</a>
       <button onclick="if(typeof smOpenCookieSettings==='function')smOpenCookieSettings();" class="footer-legal-link">Cookie Settings</button>
     </div>
+    <!--/LEGAL:LINKS-->
   </div>
 </footer>
 
@@ -778,8 +791,8 @@ const translations = {
     'leader2.bio2': 'She brings more than eight years of public policy and management consulting experience to the role, supporting U.S. federal agencies — including the IRS, FEMA, and DHS — on regulatory compliance, emergency management, and data-driven operational improvement. Her background spans national-level emergency management policy and doctrine, business continuity and resilience planning, programme evaluation for federally mandated initiatives, and workforce training design grounded in adult learning methodologies.',
     'leader2.bio3': 'That cross-functional experience is the foundation of Sentinella Mare\'s operating architecture — the compliance frameworks, service agreements, and partnership structures that move the MHTES methodology from concept to contract with Mediterranean port authorities, fleet operators, and subsea cable stakeholders.',
     'leader2.bio4': 'Erika co-founded Sentinella Mare to give the MHTES framework the institutional backbone it needs to operate credibly with regulators and partners across the Mediterranean.',
-    'footer.brand': 'Mediterranean maritime intelligence. AI-driven risk intelligence for shipping operators, logistics firms, and institutional investors navigating the world\'s most strategically complex sea.',
-    'footer.hq': '// HQ: Brussels, Belgium',
+    'footer.brand': "Sentinella is a Belgian maritime intelligence business providing hybrid-threat exposure intelligence for European ports and subsea cables, mapped to NIS2 and the CER Directive.",
+    'footer.hq': '// Delaware company with a Belgian office',
     'footer.h.services': 'Services',
     'footer.l.dashboard': 'Mediterranean Watch Intelligence Terminal',
     'footer.l.briefings': 'Intelligence Briefings',
@@ -791,7 +804,7 @@ const translations = {
     'footer.geo.4': 'Adriatic Sea',
     'footer.geo.5': 'Eastern Mediterranean',
     'footer.h.contact': 'Contact',
-    'footer.copy': '© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · HQ: Brussels, Belgium',
+    'footer.copy': '© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · Delaware company with a Belgian office',
     'footer.platform': 'MARITIME HYBRID THREAT INTELLIGENCE PLATFORM',
     "nav.protect": "How It Protects",
     "nav.methodology": "Methodology",
@@ -819,8 +832,8 @@ const translations = {
     'leader2.bio2': 'Porta al ruolo più di otto anni di esperienza in politiche pubbliche e consulenza gestionale, avendo supportato agenzie federali statunitensi — tra cui IRS, FEMA e DHS — in materia di conformità normativa, gestione delle emergenze e miglioramento operativo basato sui dati. Il suo background spazia dalla politica e dottrina di gestione delle emergenze a livello nazionale, alla pianificazione della continuità operativa e della resilienza, alla valutazione di programmi federali obbligatori, fino alla progettazione di percorsi formativi per adulti.',
     'leader2.bio3': 'Questa esperienza trasversale è il fondamento dell\'architettura operativa di Sentinella Mare — i framework di compliance, gli accordi di servizio e le strutture di partnership che portano la metodologia MHTES dal concetto al contratto con autorità portuali mediterranee, operatori di flotte e stakeholder dei cavi sottomarini.',
     'leader2.bio4': 'Erika ha co-fondato Sentinella Mare per dare al framework MHTES la struttura istituzionale necessaria a operare con credibilità presso regolatori e partner in tutto il Mediterraneo.',
-    'footer.brand': 'Intelligence marittima mediterranea. Intelligence del rischio basata sull\'IA per operatori di spedizioni, società di logistica e investitori istituzionali.',
-    'footer.hq': '// QG: Bruxelles, Belgio',
+    'footer.brand': "Sentinella è un'impresa belga di intelligence marittima che fornisce intelligence sull'esposizione alle minacce ibride per porti europei e cavi sottomarini, mappata su NIS2 e sulla Direttiva CER.",
+    'footer.hq': '// Società del Delaware con un ufficio in Belgio',
     'footer.h.services': 'Servizi',
     'footer.l.dashboard': 'Mediterranean Watch Intelligence Terminal',
     'footer.l.briefings': 'Intelligence Briefings',
@@ -832,7 +845,7 @@ const translations = {
     'footer.geo.4': 'Mar Adriatico',
     'footer.geo.5': 'Mediterraneo Orientale',
     'footer.h.contact': 'Contatto',
-    'footer.copy': '© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · HQ: Brussels, Belgium',
+    'footer.copy': '© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · Società del Delaware con un ufficio in Belgio',
     'footer.platform': 'PIATTAFORMA DI INTELLIGENCE IBRIDA MARITTIMA',
     "nav.protect": "Come protegge",
     "nav.methodology": "Metodologia",
@@ -860,8 +873,8 @@ const translations = {
     'leader2.bio2': 'تجلب إلى هذا الدور أكثر من ثماني سنوات من الخبرة في السياسات العامة والاستشارات الإدارية، حيث دعمت وكالات فيدرالية أمريكية — بما فيها مصلحة الضرائب وإدارة الطوارئ الفيدرالية ووزارة الأمن الداخلي — في مجالات الامتثال التنظيمي وإدارة الطوارئ والتحسين التشغيلي القائم على البيانات. يمتد خلفيتها ليشمل سياسة وعقيدة إدارة الطوارئ على المستوى الوطني، وتخطيط استمرارية الأعمال والمرونة، وتقييم البرامج الفيدرالية الإلزامية، وتصميم برامج تدريب القوى العاملة.',
     'leader2.bio3': 'هذه الخبرة متعددة الوظائف هي أساس البنية التشغيلية لـ Sentinella Mare — أطر الامتثال واتفاقيات الخدمة وهياكل الشراكة التي تنقل منهجية MHTES من المفهوم إلى العقد مع سلطات الموانئ المتوسطية ومشغلي الأساطيل وأصحاب المصلحة في الكابلات البحرية.',
     'leader2.bio4': 'شاركت إيريكا في تأسيس Sentinella Mare لمنح إطار MHTES العمود الفقري المؤسسي الذي يحتاجه للعمل بمصداقية مع الجهات التنظيمية والشركاء في جميع أنحاء البحر المتوسط.',
-    'footer.brand': 'استخبارات بحرية متوسطية. استخبارات المخاطر المدعومة بالذكاء الاصطناعي لمشغلي الشحن والشركات اللوجستية والمستثمرين المؤسسيين.',
-    'footer.hq': '// المقر: بروكسل، بلجيكا',
+    'footer.brand': "Sentinella مؤسسة بلجيكية للاستخبارات البحرية تقدّم معلومات استخباراتية حول التعرّض للتهديدات الهجينة للموانئ الأوروبية والكابلات البحرية، مربوطة بـ NIS2 وتوجيه CER.",
+    'footer.hq': '// شركة مسجلة في ديلاوير ولها مكتب في بلجيكا',
     'footer.h.services': 'الخدمات',
     'footer.l.dashboard': 'محطة استخبارات مراقبة البحر المتوسط',
     'footer.l.briefings': 'Intelligence Briefings',
@@ -873,7 +886,7 @@ const translations = {
     'footer.geo.4': 'البحر الأدرياتيكي',
     'footer.geo.5': 'شرق البحر المتوسط',
     'footer.h.contact': 'تواصل',
-    'footer.copy': '© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · HQ: Brussels, Belgium',
+    'footer.copy': '© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · شركة مسجلة في ديلاوير ولها مكتب في بلجيكا',
     'footer.platform': 'منصة استخبارات التهديدات الهجينة البحرية',
     "nav.protect": "كيف نحمي",
     "nav.methodology": "المنهجية",
@@ -901,8 +914,8 @@ const translations = {
     'leader2.bio2': 'Φέρνει στον ρόλο περισσότερα από οκτώ χρόνια εμπειρίας σε δημόσιες πολιτικές και διοικητική συμβουλευτική, υποστηρίζοντας ομοσπονδιακές αμερικανικές υπηρεσίες — συμπεριλαμβανομένων της IRS, FEMA και DHS — σε θέματα ρυθμιστικής συμμόρφωσης, διαχείρισης έκτακτων καταστάσεων και λειτουργικής βελτίωσης βασισμένης σε δεδομένα. Το υπόβαθρό της εκτείνεται στην πολιτική και το δόγμα διαχείρισης καταστάσεων έκτακτης ανάγκης εθνικού επιπέδου, στον επιχειρησιακό σχεδιασμό συνέχειας και ανθεκτικότητας, στην αξιολόγηση ομοσπονδιακά εντεταλμένων προγραμμάτων και στον σχεδιασμό εκπαίδευσης εργατικού δυναμικού.',
     'leader2.bio3': 'Αυτή η διαλειτουργική εμπειρία αποτελεί τη βάση της επιχειρησιακής αρχιτεκτονικής της Sentinella Mare — τα πλαίσια συμμόρφωσης, οι συμφωνίες υπηρεσιών και οι δομές συνεργασίας που μεταφέρουν τη μεθοδολογία MHTES από την ιδέα στη σύμβαση με μεσογειακές λιμενικές αρχές, χειριστές στόλων και ενδιαφερόμενους υποθαλάσσιων καλωδίων.',
     'leader2.bio4': 'Η Erika συν-ίδρυσε τη Sentinella Mare για να δώσει στο πλαίσιο MHTES τη θεσμική ραχοκοκαλιά που χρειάζεται για να λειτουργεί αξιόπιστα με ρυθμιστικές αρχές και συνεργάτες σε όλη τη Μεσόγειο.',
-    'footer.brand': 'Μεσογειακή ναυτική πληροφόρηση. Πληροφόρηση κινδύνου με τεχνητή νοημοσύνη για ναυτιλιακούς χειριστές, εταιρείες logistics και θεσμικούς επενδυτές.',
-    'footer.hq': '// ΕΔΡ: Βρυξέλλες, Βέλγιο',
+    'footer.brand': "Η Sentinella είναι βελγική επιχείρηση ναυτικής πληροφόρησης που παρέχει πληροφορίες έκθεσης σε υβριδικές απειλές για ευρωπαϊκά λιμάνια και υποθαλάσσια καλώδια, αντιστοιχισμένες με την NIS2 και την Οδηγία CER.",
+    'footer.hq': '// Εταιρεία του Ντέλαγουερ με γραφείο στο Βέλγιο',
     'footer.h.services': 'Υπηρεσίες',
     'footer.l.dashboard': 'Τερματικό Πληροφοριών Παρακολούθησης Μεσογείου',
     'footer.l.briefings': 'Intelligence Briefings',
@@ -914,7 +927,7 @@ const translations = {
     'footer.geo.4': 'Αδριατική Θάλασσα',
     'footer.geo.5': 'Ανατολική Μεσόγειος',
     'footer.h.contact': 'Επικοινωνία',
-    'footer.copy': '© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · HQ: Brussels, Belgium',
+    'footer.copy': '© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · Εταιρεία του Ντέλαγουερ με γραφείο στο Βέλγιο',
     'footer.platform': 'ΠΛΑΤΦΌΡΜΑ ΥΒΡΙΔΙΚΗΣ ΝΑΥΤΙΚΗΣ ΠΛΗΡΟΦΟΡΙΑΚΗΣ ΑΠΕΙΛΗΣ',
     "nav.protect": "Πώς προστατεύει",
     "nav.methodology": "Μεθοδολογία",
@@ -1050,7 +1063,7 @@ label.sm-pref-name { cursor: pointer; }
   <div class="sm-cookie-inner">
     <div>
       <span class="sm-cookie-label" id="sm-cookie-heading">Cookie Settings</span>
-      <p class="sm-cookie-text">Sentinella Mare (data controller) uses Google Analytics to understand how visitors use this site. Google Analytics loads only if you accept &mdash; if you decline, nothing is sent to Google and no analytics cookies are set. No advertising or third-party tracking cookies are used. <a href="/privacypolicy/">Privacy Policy</a>.</p>
+      <p class="sm-cookie-text">Sentinella uses Google Analytics to understand how visitors use this site. Google Analytics loads only if you accept &mdash; if you decline, nothing is sent to Google and no analytics cookies are set. No advertising or third-party tracking cookies are used. <!--COOKIELINK--><a class="rg-eu" href="/eu/cookiepolicy/">Cookie Policy</a><a class="rg-us" href="/cookiepolicy/">Cookie Policy</a><!--/COOKIELINK-->.</p>
     </div>
     <div class="sm-cookie-actions">
       <button id="sm-cookie-reject" class="sm-cookie-btn sm-cookie-reject">Reject All</button>
@@ -1062,7 +1075,7 @@ label.sm-pref-name { cursor: pointer; }
     <div class="sm-pref-row">
       <div>
         <span class="sm-pref-name">Strictly necessary</span>
-        <p class="sm-pref-desc">Required for the site to work and to remember your cookie choice. These are always active and cannot be switched off.</p>
+        <p class="sm-pref-desc">Required for the site to work and to remember your cookie choice, language and region. These are always active and cannot be switched off.</p>
       </div>
       <div class="sm-pref-control"><span class="sm-pref-always">Always on</span></div>
     </div>

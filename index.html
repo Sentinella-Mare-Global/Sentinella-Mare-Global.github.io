@@ -249,7 +249,7 @@
   .hero-tag {
     display: inline-flex; align-items: center; gap: 10px;
     font-family: 'Share Tech Mono', monospace;
-    font-size: 13px; letter-spacing: 2px; color: var(--green-mid);
+    font-size: 11.5px; letter-spacing: 1.5px; color: var(--green-mid);
     text-transform: uppercase; margin-bottom: 28px;
     white-space: nowrap;
   }
@@ -1048,8 +1048,8 @@
 
     .hero { flex-direction: column; padding: 120px 20px 60px; text-align: center; }
     .hero-content { max-width: 100%; }
-    .hero-tag { justify-content: center; font-size: 13px; letter-spacing: 1px; }
-    .hero-tag::before { display: none; }
+    .hero-tag { display: flex; justify-content: flex-start; text-align: start; font-size: 11px; letter-spacing: 1px; }
+    .hero-tag::before { width: 24px; flex-shrink: 0; }
     h1 { font-size: clamp(28px, 6vw, 40px); }
     .hero-desc { font-size: 17px; max-width: 100%; }
     .hero-ctas { justify-content: center; }
@@ -1140,7 +1140,7 @@
     .hero { padding: 100px 16px 40px; }
     h1 { font-size: clamp(22px, 7vw, 30px); }
     .hero-desc { font-size: 17px; }
-    .hero-tag { font-size: 12px; letter-spacing: 0.5px; gap: 6px; white-space: normal; justify-content: center; text-align: center; }
+    .hero-tag { font-size: 10.5px; letter-spacing: 0.5px; gap: 8px; white-space: normal; display: flex; justify-content: flex-start; text-align: start; }
 
     section { padding: 32px 16px; }
 
@@ -1722,6 +1722,7 @@
 /* ---- Individual plans ---- */
 .d2-plans-h{font:12px 'Share Tech Mono',ui-monospace,monospace;letter-spacing:4px;text-transform:uppercase;color:var(--green-mid);margin:56px 0 6px}
 .d2-plans-sub{color:var(--text-dim);margin:0 0 20px;font-size:16px}
+.d2-plans-note{margin:-8px 0 20px;color:var(--white)}
 .d2-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
 .d2-plan{background:var(--navy);border-top:3px solid var(--navy-4);padding:28px;display:grid;gap:14px;align-content:start}
 .d2-plan.pro{border-top-color:var(--green-glow)}
@@ -1793,6 +1794,8 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
   }
 }
 </script>
+<link rel="stylesheet" href="/site-region.css">
+<script src="/site-region.js"></script>
 </head>
 <body>
 
@@ -1828,6 +1831,7 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
         <button class="lang-btn" onclick="setLang('el'); document.getElementById('langDropdown').classList.remove('open')" id="btn-el">EL</button>
       </div>
     </div>
+    <div class="region-switch" role="group" aria-label="Region: which legal documents to show"><span class="region-switch-label">Region</span><button type="button" data-region="eu" aria-pressed="true" title="European Union: EU legal documents" lang="en">EU</button><button type="button" data-region="us" aria-pressed="false" title="United States: US legal documents" lang="en">US</button></div>
     <a href="https://mare.sentinellaglobal.com/" class="btn-primary" data-i18n="nav.cta" style="padding:8px 20px;font-size:13px;letter-spacing:1.5px;white-space:nowrap;" target="_blank" rel="noopener noreferrer">Launch Platform</a>
   </div>
 </nav>
@@ -1857,7 +1861,7 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
 
   <div class="hero-content">
     <button type="button" class="hero-pause" id="heroPause" aria-pressed="false"><span data-i18n="pause.off">Pause motion</span></button>
-    <div class="hero-tag" data-i18n="hero2.tag">HQ: Brussels, Belgium</div>
+    <div class="hero-tag" data-i18n="hero2.tag">Delaware company with a Belgian office</div>
     <h1>
       <span class="sr-only" data-i18n="n.012" data-i18n-html="true">Protecting European Maritime Critical Infrastructure, one port, one cable, one vessel at a time</span>
       <span aria-hidden="true"><span data-i18n="n.013" data-i18n-html="true">Protecting European Maritime Critical Infrastructure,</span>
@@ -1872,20 +1876,20 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
   </div>
 </section>
 
-<!-- WATCH OFFICER CHALLENGE (temporary offer; hides itself after 31 Jan 2027) -->
+<!-- WATCH OFFICER CHALLENGE (temporary offer; hides itself after 28 Feb 2027) -->
 <section class="wc-band" id="challenge" aria-labelledby="wcH" hidden>
   <div class="wc-in">
     <div class="wc-copy">
       <p class="wc-eyebrow" data-i18n="wc.eyebrow">Limited-time offer</p>
       <h2 class="wc-h" id="wcH" data-i18n="wc.h">Watch Officer Challenge</h2>
       <p class="wc-p" data-i18n="wc.p">Triage ten fictional signals on the Mediterranean watch. Reach Senior Watch Officer and win 14 days of Mare Pro, free.</p>
-      <p class="wc-small" data-i18n="wc.small">Open 21 December 2026 to 31 January 2027. Ages 18 and over. Offer terms apply.</p>
+      <p class="wc-small" data-i18n="wc.small">Open 21 December 2026 to 28 February 2027. Ages 18 and over. Offer terms apply.</p>
     </div>
     <a href="/WatchOfficerChallenge/" class="btn-primary" data-i18n="wc.cta">Play the Challenge</a>
   </div>
 </section>
 <script>
-(function(){var b=document.getElementById('challenge');if(b&&Date.now()<=Date.parse('2027-01-31T23:59:59+01:00'))b.hidden=false;})();
+(function(){var b=document.getElementById('challenge');if(b&&Date.now()<=Date.parse('2027-02-28T23:59:59+01:00'))b.hidden=false;})();
 </script>
 
 <section id="protect" class="pr-sec" aria-labelledby="prH2">
@@ -2047,6 +2051,7 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
   </div>
   <h3 class="d2-plans-h" id="pricing" data-i18n="n.135" data-i18n-html="true">Individual plans</h3>
   <p class="d2-plans-sub" data-i18n="n.136" data-i18n-html="true">Analysts &amp; professional users: individual operators, analysts, shipping, logistics &amp; cruise planners, researchers.</p>
+  <p class="d2-plans-sub d2-plans-note" data-i18n="pr.note" data-i18n-html="true"><strong>For business customers only.</strong> Prices are in euros and exclude VAT.</p>
   <div class="d2-plans">
     <div class="d2-plan">
       <h3>Basic</h3><div class="d2-price">0 €</div>
@@ -2134,8 +2139,8 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
     <div class="footer-brand">
       <img src="/Sentinella Mare Logo_White_360.png" alt="Sentinella Mare" width="360" height="337" loading="lazy" decoding="async">
       <div class="footer-brand-text">
-        <p data-i18n="footer.brand2">Hybrid-threat exposure intelligence for European ports and subsea cables, mapped to NIS2 and the CER Directive.</p>
-        <span class="hq" data-i18n="footer.hq">// HQ: Brussels, Belgium</span>
+        <p data-i18n="footer.brand2">Sentinella is a Belgian maritime intelligence business providing hybrid-threat exposure intelligence for European ports and subsea cables, mapped to NIS2 and the CER Directive.</p>
+        <span class="hq" data-i18n="footer.hq">// Delaware company with a Belgian office</span>
       </div>
     </div>
     <div class="footer-col">
@@ -2152,15 +2157,25 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
     </div>
     </div>
   <div class="footer-bottom">
-    <p>© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · HQ: Brussels, Belgium</p>
+    <!--ENTITY:FOOTER--><p class="footer-entity">Sentinella is the trade name of James Davies, a self-employed sole proprietor registered in the Belgian Crossroads Bank for Enterprises under no. 1046.220.818, Rue Charles Martel 26, Apt. 5, 1000 Brussels. Sentinella LLC is a separate company incorporated in Delaware, USA, and owned by the same founder.</p><!--/ENTITY:FOOTER-->
+    <p>© 2026 Sentinella LLC · 8 The Green STE A, Dover, DE 19901, USA · Delaware company with a Belgian office</p>
+    <!--LEGAL:LINKS-->
     <div class="footer-legal-links">
-      <a href="/privacypolicy/" class="footer-legal-link">Privacy Policy</a>
-      <a href="/legalterms/" class="footer-legal-link">Terms</a>
-      <a href="/dpa/" class="footer-legal-link">DPA</a>
-      <a href="/legalnotice/" class="footer-legal-link">Legal Notice</a>
-      <a href="/accessibility/" class="footer-legal-link">Accessibility</a>
+      <a href="/eu/legalnotice/" class="footer-legal-link rg-eu">Legal Notice</a>
+      <a href="/eu/privacypolicy/" class="footer-legal-link rg-eu">Privacy Policy</a>
+      <a href="/eu/cookiepolicy/" class="footer-legal-link rg-eu">Cookie Policy</a>
+      <a href="/eu/legalterms/" class="footer-legal-link rg-eu">Terms</a>
+      <a href="/dpa/" class="footer-legal-link rg-eu">DPA</a>
+      <a href="/accessibility/" class="footer-legal-link rg-eu">Accessibility</a>
+      <a href="/legalnotice/" class="footer-legal-link rg-us">Legal Notice</a>
+      <a href="/privacypolicy/" class="footer-legal-link rg-us">Privacy Policy</a>
+      <a href="/cookiepolicy/" class="footer-legal-link rg-us">Cookie Policy</a>
+      <a href="/legalterms/" class="footer-legal-link rg-us">Terms</a>
+      <a href="/dpa/" class="footer-legal-link rg-us">DPA</a>
+      <a href="/accessibility/" class="footer-legal-link rg-us">Accessibility</a>
       <button onclick="if(typeof smOpenCookieSettings==='function')smOpenCookieSettings();" class="footer-legal-link">Cookie Settings</button>
     </div>
+    <!--/LEGAL:LINKS-->
   </div>
   </footer>
 
@@ -2181,7 +2196,7 @@ const translations = {
     // CTA
     // Footer
     "footer.brand": "Mediterranean maritime intelligence. AI-driven risk intelligence for shipping operators, logistics firms, and institutional investors navigating the world's most strategically complex sea.",
-    'footer.hq': '// HQ: Brussels, Belgium',
+    'footer.hq': '// Delaware company with a Belgian office',
     'footer.h.contact': 'Contact',
     // ---- Homepage (new sections)
     "n.001": "Skip to content",
@@ -2320,6 +2335,7 @@ const translations = {
     "n.134": "Contact Us",
     "n.135": "Individual plans",
     "n.136": "Analysts &amp; professional users: individual operators, analysts, shipping, logistics &amp; cruise planners, researchers.",
+    "pr.note": "<strong>For business customers only.</strong> Prices are in euros and exclude VAT.",
     "n.137": "The live Alert Center: real-time maritime threat monitoring for anyone watching the basin.",
     "n.138": "Live intelligence feed with operational disruption &amp; hybrid-threat alerts",
     "n.139": "Port Status Board: live Cumulative Asset Scoring (CAS) &amp; 72-hour trends",
@@ -2341,14 +2357,14 @@ const translations = {
     "wc.eyebrow": "Limited-time offer",
     "wc.h": "Watch Officer Challenge",
     "wc.p": "Triage ten fictional signals on the Mediterranean watch. Reach Senior Watch Officer and win 14 days of Mare Pro, free.",
-    "wc.small": "Open 21 December 2026 to 31 January 2027. Ages 18 and over. Offer terms apply.",
+    "wc.small": "Open 21 December 2026 to 28 February 2027. Ages 18 and over. Offer terms apply.",
     "wc.cta": "Play the Challenge",
     "n.155": "Read the Briefings →",
     "n.156": "Subsea cable",
     "n.157": "Corridor risk",
     "n.158": "Shipping lanes",
-    "hero2.tag": "HQ: Brussels, Belgium",
-    "footer.brand2": "Hybrid-threat exposure intelligence for European ports and subsea cables, mapped to NIS2 and the CER Directive.",
+    "hero2.tag": "Delaware company with a Belgian office",
+    "footer.brand2": "Sentinella is a Belgian maritime intelligence business providing hybrid-threat exposure intelligence for European ports and subsea cables, mapped to NIS2 and the CER Directive.",
     "pause.off": "Pause motion",
     "pause.on": "Resume motion",
     "a.001": "Toggle menu",
@@ -2388,7 +2404,7 @@ const translations = {
     // Clients
     // CTA
     // Footer
-    'footer.hq': '// QG: Bruxelles, Belgio',
+    'footer.hq': '// Società del Delaware con un ufficio in Belgio',
     'footer.h.contact': 'Contatto',
     // ---- Homepage (new sections)
     "n.001": "Vai al contenuto",
@@ -2527,6 +2543,7 @@ const translations = {
     "n.134": "Contattaci",
     "n.135": "Piani individuali",
     "n.136": "Analisti e utenti professionali: operatori individuali, analisti, pianificatori di spedizioni, logistica e crociere, ricercatori.",
+    "pr.note": "<strong>Solo per clienti business.</strong> I prezzi sono in euro e IVA esclusa.",
     "n.137": "L'Alert Center live: monitoraggio in tempo reale delle minacce marittime per chiunque osservi il bacino.",
     "n.138": "Feed di intelligence live con alert su interruzioni operative e minacce ibride",
     "n.139": "Port Status Board: Cumulative Asset Scoring (CAS) live e trend a 72 ore",
@@ -2548,14 +2565,14 @@ const translations = {
     "wc.eyebrow": "Offerta a tempo limitato",
     "wc.h": "Watch Officer Challenge",
     "wc.p": "Valuta dieci segnali fittizi durante il turno di guardia nel Mediterraneo. Raggiungi il grado di Senior Watch Officer e vinci 14 giorni di Mare Pro, gratis.",
-    "wc.small": "Dal 21 dicembre 2026 al 31 gennaio 2027. Per maggiori di 18 anni. Si applicano i termini dell’offerta.",
+    "wc.small": "Dal 21 dicembre 2026 al 28 febbraio 2027. Per maggiori di 18 anni. Si applicano i termini dell’offerta.",
     "wc.cta": "Gioca alla sfida",
     "n.155": "Leggi i Briefing →",
     "n.156": "Cavo sottomarino",
     "n.157": "Rischio del corridoio",
     "n.158": "Rotte di navigazione",
-    "hero2.tag": "QG: Bruxelles, Belgio",
-    "footer.brand2": "Intelligence sull'esposizione alle minacce ibride per porti europei e cavi sottomarini, mappata su NIS2 e sulla Direttiva CER.",
+    "hero2.tag": "Società del Delaware con un ufficio in Belgio",
+    "footer.brand2": "Sentinella è un'impresa belga di intelligence marittima che fornisce intelligence sull'esposizione alle minacce ibride per porti europei e cavi sottomarini, mappata su NIS2 e sulla Direttiva CER.",
     "pause.off": "Metti in pausa il movimento",
     "pause.on": "Riprendi il movimento",
     "a.001": "Apri/chiudi il menu",
@@ -2595,7 +2612,7 @@ const translations = {
     // Clients
     // CTA
     // Footer
-    'footer.hq': '// المقر: بروكسل، بلجيكا',
+    'footer.hq': '// شركة مسجلة في ديلاوير ولها مكتب في بلجيكا',
     'footer.h.contact': 'اتصل',
     // ---- Homepage (new sections)
     "n.001": "انتقل إلى المحتوى",
@@ -2734,6 +2751,7 @@ const translations = {
     "n.134": "تواصل معنا",
     "n.135": "الخطط الفردية",
     "n.136": "المحللون والمستخدمون المحترفون: مشغّلون أفراد ومحللون ومخططو الشحن واللوجستيات والرحلات البحرية وباحثون.",
+    "pr.note": "<strong>للشركات والعملاء المهنيين فقط.</strong> الأسعار باليورو ولا تشمل ضريبة القيمة المضافة.",
     "n.137": "مركز التنبيهات المباشر: مراقبة التهديدات البحرية لحظةً بلحظة لكل من يراقب الحوض.",
     "n.138": "موجز استخباراتي مباشر مع تنبيهات الاضطرابات التشغيلية والتهديدات الهجينة",
     "n.139": "لوحة حالة الموانئ: التقييم التراكمي للأصول (CAS) مباشرًا واتجاهات 72 ساعة",
@@ -2755,14 +2773,14 @@ const translations = {
     "wc.eyebrow": "عرض لفترة محدودة",
     "wc.h": "تحدي ضابط المراقبة",
     "wc.p": "قيّم عشر إشارات افتراضية خلال مناوبة المراقبة في البحر المتوسط. بلوغ رتبة ضابط مراقبة أول يمنحك 14 يومًا مجانية من Mare Pro.",
-    "wc.small": "من 21 ديسمبر 2026 إلى 31 يناير 2027. لمن بلغ 18 عامًا فأكثر. تسري شروط العرض.",
+    "wc.small": "من 21 ديسمبر 2026 إلى 28 فبراير 2027. لمن بلغ 18 عامًا فأكثر. تسري شروط العرض.",
     "wc.cta": "العب التحدي",
     "n.155": "اقرأ الإحاطات ←",
     "n.156": "كابل بحري",
     "n.157": "مخاطر الممر",
     "n.158": "مسارات الملاحة",
-    "hero2.tag": "المقر الرئيسي: بروكسل، بلجيكا",
-    "footer.brand2": "معلومات استخباراتية حول التعرّض للتهديدات الهجينة للموانئ الأوروبية والكابلات البحرية، مربوطة بـ NIS2 وتوجيه CER.",
+    "hero2.tag": "شركة مسجلة في ديلاوير ولها مكتب في بلجيكا",
+    "footer.brand2": "Sentinella مؤسسة بلجيكية للاستخبارات البحرية تقدّم معلومات استخباراتية حول التعرّض للتهديدات الهجينة للموانئ الأوروبية والكابلات البحرية، مربوطة بـ NIS2 وتوجيه CER.",
     "pause.off": "إيقاف الحركة مؤقتًا",
     "pause.on": "استئناف الحركة",
     "a.001": "تبديل القائمة",
@@ -2802,7 +2820,7 @@ const translations = {
     // Clients
     // CTA
     // Footer
-    'footer.hq': '// ΕΔΡ: Βρυξέλλες, Βέλγιο',
+    'footer.hq': '// Εταιρεία του Ντέλαγουερ με γραφείο στο Βέλγιο',
     'footer.h.contact': 'Επικοινωνία',
     // ---- Homepage (new sections)
     "n.001": "Μετάβαση στο περιεχόμενο",
@@ -2941,6 +2959,7 @@ const translations = {
     "n.134": "Επικοινωνήστε μαζί μας",
     "n.135": "Ατομικά πλάνα",
     "n.136": "Αναλυτές και επαγγελματίες χρήστες: μεμονωμένοι φορείς, αναλυτές, σχεδιαστές ναυτιλίας, logistics και κρουαζιέρας, ερευνητές.",
+    "pr.note": "<strong>Μόνο για επιχειρηματικούς πελάτες.</strong> Οι τιμές είναι σε ευρώ και δεν περιλαμβάνουν ΦΠΑ.",
     "n.137": "Το ζωντανό Κέντρο Ειδοποιήσεων: παρακολούθηση θαλάσσιων απειλών σε πραγματικό χρόνο για όποιον παρακολουθεί τη λεκάνη.",
     "n.138": "Ζωντανή ροή πληροφοριών με ειδοποιήσεις για επιχειρησιακές διαταραχές και υβριδικές απειλές",
     "n.139": "Port Status Board: ζωντανή Αθροιστική Βαθμολόγηση Περιουσιακών Στοιχείων (CAS) και τάσεις 72 ωρών",
@@ -2962,14 +2981,14 @@ const translations = {
     "wc.eyebrow": "Προσφορά περιορισμένου χρόνου",
     "wc.h": "Watch Officer Challenge",
     "wc.p": "Αξιολογήστε δέκα φανταστικά σήματα στη βάρδια της Μεσογείου. Φτάστε στον βαθμό Senior Watch Officer και κερδίστε 14 ημέρες Mare Pro δωρεάν.",
-    "wc.small": "Από 21 Δεκεμβρίου 2026 έως 31 Ιανουαρίου 2027. Για άτομα άνω των 18 ετών. Ισχύουν οι όροι της προσφοράς.",
+    "wc.small": "Από 21 Δεκεμβρίου 2026 έως 28 Φεβρουαρίου 2027. Για άτομα άνω των 18 ετών. Ισχύουν οι όροι της προσφοράς.",
     "wc.cta": "Παίξτε την πρόκληση",
     "n.155": "Διαβάστε τα Briefings →",
     "n.156": "Υποθαλάσσιο καλώδιο",
     "n.157": "Κίνδυνος διαδρόμου",
     "n.158": "Ναυτιλιακές γραμμές",
-    "hero2.tag": "Έδρα: Βρυξέλλες, Βέλγιο",
-    "footer.brand2": "Πληροφορίες έκθεσης σε υβριδικές απειλές για ευρωπαϊκά λιμάνια και υποθαλάσσια καλώδια, αντιστοιχισμένες με την NIS2 και την Οδηγία CER.",
+    "hero2.tag": "Εταιρεία του Ντέλαγουερ με γραφείο στο Βέλγιο",
+    "footer.brand2": "Η Sentinella είναι βελγική επιχείρηση ναυτικής πληροφόρησης που παρέχει πληροφορίες έκθεσης σε υβριδικές απειλές για ευρωπαϊκά λιμάνια και υποθαλάσσια καλώδια, αντιστοιχισμένες με την NIS2 και την Οδηγία CER.",
     "pause.off": "Παύση κίνησης",
     "pause.on": "Συνέχιση κίνησης",
     "a.001": "Εναλλαγή μενού",
@@ -3224,7 +3243,7 @@ label.sm-pref-name { cursor: pointer; }
   <div class="sm-cookie-inner">
     <div>
       <span class="sm-cookie-label" id="sm-cookie-heading">Cookie Settings</span>
-      <p class="sm-cookie-text">Sentinella Mare (data controller) uses Google Analytics to understand how visitors use this site. Google Analytics loads only if you accept &mdash; if you decline, nothing is sent to Google and no analytics cookies are set. No advertising or third-party tracking cookies are used. <a href="/privacypolicy/">Privacy Policy</a>.</p>
+      <p class="sm-cookie-text">Sentinella uses Google Analytics to understand how visitors use this site. Google Analytics loads only if you accept &mdash; if you decline, nothing is sent to Google and no analytics cookies are set. No advertising or third-party tracking cookies are used. <!--COOKIELINK--><a class="rg-eu" href="/eu/cookiepolicy/">Cookie Policy</a><a class="rg-us" href="/cookiepolicy/">Cookie Policy</a><!--/COOKIELINK-->.</p>
     </div>
     <div class="sm-cookie-actions">
       <button id="sm-cookie-reject" class="sm-cookie-btn sm-cookie-reject">Reject All</button>
@@ -3236,7 +3255,7 @@ label.sm-pref-name { cursor: pointer; }
     <div class="sm-pref-row">
       <div>
         <span class="sm-pref-name">Strictly necessary</span>
-        <p class="sm-pref-desc">Required for the site to work and to remember your cookie choice. These are always active and cannot be switched off.</p>
+        <p class="sm-pref-desc">Required for the site to work and to remember your cookie choice, language and region. These are always active and cannot be switched off.</p>
       </div>
       <div class="sm-pref-control"><span class="sm-pref-always">Always on</span></div>
     </div>
