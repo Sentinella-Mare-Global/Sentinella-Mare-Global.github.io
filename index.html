@@ -1722,6 +1722,7 @@
 /* ---- Individual plans ---- */
 .d2-plans-h{font:12px 'Share Tech Mono',ui-monospace,monospace;letter-spacing:4px;text-transform:uppercase;color:var(--green-mid);margin:56px 0 6px}
 .d2-plans-sub{color:var(--text-dim);margin:0 0 20px;font-size:16px}
+.d2-ent-note{margin:0 0 14px;color:var(--white);font-weight:700;font-size:15px}
 .d2-plans-note{margin:-8px 0 20px;color:var(--white)}
 .d2-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
 .d2-plan{background:var(--navy);border-top:3px solid var(--navy-4);padding:28px;display:grid;gap:14px;align-content:start}
@@ -1880,7 +1881,7 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
       <p class="wc-eyebrow" data-i18n="wc.eyebrow">Limited-time offer</p>
       <h2 class="wc-h" id="wcH" data-i18n="wc.h">Watch Officer Challenge</h2>
       <p class="wc-p" data-i18n="wc.p">Triage ten fictional signals on the Mediterranean watch. Reach Senior Watch Officer and win 14 days of Mare Pro, free.</p>
-      <p class="wc-small" data-i18n="wc.small">Open 21 December 2026 to 28 February 2027. For business customers only. Ages 18 and over. Offer terms apply.</p>
+      <p class="wc-small" data-i18n="wc.small">Open 21 December 2026 to 28 February 2027. For business and public-sector customers only. Ages 18 and over. Offer terms apply.</p>
     </div>
     <a href="/WatchOfficerChallenge/" class="btn-primary" data-i18n="wc.cta">Play the Challenge</a>
   </div>
@@ -2042,13 +2043,14 @@ summary,label,select,[role="tab"]{touch-action:manipulation}
     <div class="d2-chips"><span data-i18n="n.122" data-i18n-html="true">Port Authorities</span><span data-i18n="n.123" data-i18n-html="true">PFSO Licence Holders</span><span data-i18n="n.124" data-i18n-html="true">Cable Operators</span><span data-i18n="n.125" data-i18n-html="true">Terminal &amp; Energy</span><span data-i18n="n.126" data-i18n-html="true">Ferry &amp; Ro-Ro</span><span data-i18n="n.127" data-i18n-html="true">Government</span></div>
     <div class="d2-card">
       <div class="d2-card-head"><b data-i18n="n.005" data-i18n-html="true">Enterprise</b><span data-i18n="n.128" data-i18n-html="true">Custom pricing</span></div>
+      <p class="d2-ent-note" data-i18n="ent.note">For business and public-sector customers only</p>
       <ul><li data-i18n="n.129" data-i18n-html="true">Everything in Pro</li><li data-i18n="n.130" data-i18n-html="true">My Assets: your portfolio</li><li data-i18n="n.131" data-i18n-html="true">Deep simulation</li><li data-i18n="n.132" data-i18n-html="true">SSO, team seats, SLA</li></ul>
       <div class="d2-ctas"><a href="https://tally.so/r/WOloya" class="btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="n.133" data-i18n-html="true">Book a Walkthrough</a><a href="mailto:james@sentinellaglobal.com" class="btn-secondary" data-i18n="n.134" data-i18n-html="true">Contact Us</a></div>
     </div>
   </div>
   <h3 class="d2-plans-h" id="pricing" data-i18n="n.135" data-i18n-html="true">Individual plans</h3>
   <p class="d2-plans-sub" data-i18n="n.136" data-i18n-html="true">Analysts &amp; professional users: individual operators, analysts, shipping, logistics &amp; cruise planners, researchers.</p>
-  <p class="d2-plans-sub d2-plans-note" data-i18n="pr.note" data-i18n-html="true"><strong>For business customers only.</strong> Prices are in euros and exclude VAT.</p>
+  <p class="d2-plans-sub d2-plans-note" data-i18n="pr.note" data-i18n-html="true"><strong>For business and public-sector customers only.</strong> Prices are in euros and exclude VAT.</p>
   <div class="d2-plans">
     <div class="d2-plan">
       <h3>Basic</h3><div class="d2-price">0 €</div>
@@ -2344,8 +2346,9 @@ const translations = {
     "wc.eyebrow": "Limited-time offer",
     "wc.h": "Watch Officer Challenge",
     "wc.p": "Triage ten fictional signals on the Mediterranean watch. Reach Senior Watch Officer and win 14 days of Mare Pro, free.",
-    "wc.small": "Open 21 December 2026 to 28 February 2027. For business customers only. Ages 18 and over. Offer terms apply.",
-    "pr.note": "<strong>For business customers only.</strong> Prices are in euros and exclude VAT.",
+    "wc.small": "Open 21 December 2026 to 28 February 2027. For business and public-sector customers only. Ages 18 and over. Offer terms apply.",
+    "pr.note": "<strong>For business and public-sector customers only.</strong> Prices are in euros and exclude VAT.",
+    "ent.note": "For business and public-sector customers only",
     "wc.cta": "Play the Challenge",
     "n.155": "Read the Briefings →",
     "n.156": "Subsea cable",
@@ -2552,8 +2555,9 @@ const translations = {
     "wc.eyebrow": "Offerta a tempo limitato",
     "wc.h": "Watch Officer Challenge",
     "wc.p": "Valuta dieci segnali fittizi durante il turno di guardia nel Mediterraneo. Raggiungi il grado di Senior Watch Officer e vinci 14 giorni di Mare Pro, gratis.",
-    "wc.small": "Dal 21 dicembre 2026 al 28 febbraio 2027. Solo per clienti business. Per maggiori di 18 anni. Si applicano i termini dell’offerta.",
-    "pr.note": "<strong>Solo per clienti business.</strong> I prezzi sono in euro e IVA esclusa.",
+    "wc.small": "Dal 21 dicembre 2026 al 28 febbraio 2027. Solo per clienti business e del settore pubblico. Per maggiori di 18 anni. Si applicano i termini dell’offerta.",
+    "pr.note": "<strong>Solo per clienti business e del settore pubblico.</strong> I prezzi sono in euro e IVA esclusa.",
+    "ent.note": "Solo per clienti business e del settore pubblico",
     "wc.cta": "Gioca alla sfida",
     "n.155": "Leggi i Briefing →",
     "n.156": "Cavo sottomarino",
@@ -2760,8 +2764,9 @@ const translations = {
     "wc.eyebrow": "عرض لفترة محدودة",
     "wc.h": "تحدي ضابط المراقبة",
     "wc.p": "قيّم عشر إشارات افتراضية خلال مناوبة المراقبة في البحر المتوسط. بلوغ رتبة ضابط مراقبة أول يمنحك 14 يومًا مجانية من Mare Pro.",
-    "wc.small": "من 21 ديسمبر 2026 إلى 28 فبراير 2027. للشركات والعملاء المهنيين فقط. لمن بلغ 18 عامًا فأكثر. تسري شروط العرض.",
-    "pr.note": "<strong>للشركات والعملاء المهنيين فقط.</strong> الأسعار باليورو ولا تشمل ضريبة القيمة المضافة.",
+    "wc.small": "من 21 ديسمبر 2026 إلى 28 فبراير 2027. للشركات وجهات القطاع العام والعملاء المهنيين فقط. لمن بلغ 18 عامًا فأكثر. تسري شروط العرض.",
+    "pr.note": "<strong>للشركات وجهات القطاع العام والعملاء المهنيين فقط.</strong> الأسعار باليورو ولا تشمل ضريبة القيمة المضافة.",
+    "ent.note": "للشركات وجهات القطاع العام والعملاء المهنيين فقط",
     "wc.cta": "العب التحدي",
     "n.155": "اقرأ الإحاطات ←",
     "n.156": "كابل بحري",
@@ -2968,8 +2973,9 @@ const translations = {
     "wc.eyebrow": "Προσφορά περιορισμένου χρόνου",
     "wc.h": "Watch Officer Challenge",
     "wc.p": "Αξιολογήστε δέκα φανταστικά σήματα στη βάρδια της Μεσογείου. Φτάστε στον βαθμό Senior Watch Officer και κερδίστε 14 ημέρες Mare Pro δωρεάν.",
-    "wc.small": "Από 21 Δεκεμβρίου 2026 έως 28 Φεβρουαρίου 2027. Μόνο για επιχειρηματικούς πελάτες. Για άτομα άνω των 18 ετών. Ισχύουν οι όροι της προσφοράς.",
-    "pr.note": "<strong>Μόνο για επιχειρηματικούς πελάτες.</strong> Οι τιμές είναι σε ευρώ και δεν περιλαμβάνουν ΦΠΑ.",
+    "wc.small": "Από 21 Δεκεμβρίου 2026 έως 28 Φεβρουαρίου 2027. Μόνο για πελάτες από τον επιχειρηματικό και τον δημόσιο τομέα. Για άτομα άνω των 18 ετών. Ισχύουν οι όροι της προσφοράς.",
+    "pr.note": "<strong>Μόνο για πελάτες από τον επιχειρηματικό και τον δημόσιο τομέα.</strong> Οι τιμές είναι σε ευρώ και δεν περιλαμβάνουν ΦΠΑ.",
+    "ent.note": "Μόνο για πελάτες από τον επιχειρηματικό και τον δημόσιο τομέα",
     "wc.cta": "Παίξτε την πρόκληση",
     "n.155": "Διαβάστε τα Briefings →",
     "n.156": "Υποθαλάσσιο καλώδιο",
