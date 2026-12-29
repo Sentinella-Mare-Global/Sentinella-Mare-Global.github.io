@@ -1,6 +1,6 @@
 {
   "_help": "Single source of truth for the legal entities shown on the site. Edit the values below, then run: python3 _legal/build.py. Values in [square brackets] are placeholders and show highlighted on the page. To move EU services to a BV, change the 'eu' block only (party, legal_form, owner_line, address, registration, enterprise_no, vat).",
-  "updated": "22 December 2026",
+  "updated": "1 January 2027",
   "us": {
     "key": "us",
     "prefix": "",
